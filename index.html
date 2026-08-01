@@ -1,0 +1,2001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haider — Commerce Systems That Tell You the Truth</title>
+<meta name="description" content="I build storefronts, admin cockpits and delivery platforms for real businesses — and find the money they're losing. Rs 62.7M processed, 375,950 sessions analysed." />
+<meta property="og:title" content="Haider — Commerce Systems That Tell You the Truth" />
+<meta property="og:description" content="I build storefronts, admin cockpits and delivery platforms for real businesses — and find the money they're losing. Rs 62.7M processed, 375,950 sessions analysed." />
+<meta name="og:type" content="website" />
+<meta name="theme-color" content="#0A0C11" />
+</head>
+<body>
+
+<style>
+/* ============================================================
+   KAARKHANA — ink ground, brass rules, one leak
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0}
+img,canvas,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+:root{
+  --ground:#0A0C11; --panel:#12151C; --panel-2:#171B24; --sunk:#0D1017;
+  --rule:#2A2F3C; --rule-soft:#1D212B;
+  --ink:#E6E9F0; --muted:#8A93A6; --faint:#5C6577;
+  --brass:#C9973F; --brass-dim:#8A6A2E; --brass-deep:#5E4820;
+  --alarm:#FF5A47; --good:#4FBF8B;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.85);
+  --grain:.035;
+
+  --f-display:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --f-body:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --f-data:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace;
+
+  --rail:76px; --pad:clamp(20px,5vw,64px); --maxw:1280px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:112px;
+}
+
+:root[data-skin="emerald"]{--ground:#04120C;--panel:#0A1D15;--panel-2:#0E251B;--sunk:#071810;--rule:#1E3F31;--rule-soft:#152C22;--ink:#E4F2EA;--muted:#83A395;--faint:#54705F;--brass:#C9A227;--brass-dim:#8A7018;--brass-deep:#5C4A10;--alarm:#FF6B4A;--good:#4FBF8B}
+:root[data-skin="royal"]{--ground:#0C0718;--panel:#160E2A;--panel-2:#1D1436;--sunk:#110A20;--rule:#33245A;--rule-soft:#241940;--ink:#EBE5F7;--muted:#9B8FBC;--faint:#6A5F88;--brass:#C9A0F2;--brass-dim:#7E5CB0;--brass-deep:#523A75;--alarm:#FF7AA8;--good:#68D6A8}
+:root[data-skin="ocean"]{--ground:#03131B;--panel:#082230;--panel-2:#0B2C3D;--sunk:#051B26;--rule:#154A63;--rule-soft:#0E3346;--ink:#E0F0F7;--muted:#7EA3B4;--faint:#4F7386;--brass:#57C8E8;--brass-dim:#2F8AA6;--brass-deep:#1E5A6E;--alarm:#FF7A5C;--good:#4FD6B0}
+:root[data-skin="sunset"]{--ground:#140806;--panel:#22110C;--panel-2:#2C1710;--sunk:#1B0D09;--rule:#4E2A1C;--rule-soft:#361D14;--ink:#F7E7DE;--muted:#B79486;--faint:#856457;--brass:#F0A860;--brass-dim:#A86F32;--brass-deep:#6E4820;--alarm:#FF4F3D;--good:#6FC79A}
+:root[data-skin="daylight"]{--ground:#F4F5F8;--panel:#FFFFFF;--panel-2:#EDEFF4;--sunk:#E7EAF1;--rule:#CDD3DE;--rule-soft:#E1E5EC;--ink:#131721;--muted:#5B6478;--faint:#8992A4;--brass:#9A6E1C;--brass-dim:#C09A4E;--brass-deep:#D8BF8A;--alarm:#D93B26;--good:#1E8A5F;--shadow:0 24px 60px -30px rgba(20,26,40,.28);--grain:.02}
+:root[data-skin="paper"]{--ground:#EFE9DC;--panel:#F7F3EA;--panel-2:#E7E0D0;--sunk:#E3DBC8;--rule:#CDC1A8;--rule-soft:#DED5C2;--ink:#231D14;--muted:#6B6050;--faint:#958975;--brass:#8A6A1E;--brass-dim:#B49A5C;--brass-deep:#D2C39A;--alarm:#C0472C;--good:#2F7A56;--shadow:0 24px 60px -30px rgba(60,48,28,.25);--grain:.045}
+
+body{
+  background:var(--ground);color:var(--ink);font-family:var(--f-body);
+  font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  transition:background-color .5s,color .5s;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:var(--grain);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- type roles ---------- */
+.label{font-family:var(--f-data);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.label--muted{color:var(--faint)}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.prose{max-width:64ch;color:var(--muted);font-size:clamp(15px,1.15vw,17px)}
+.prose strong{color:var(--ink);font-weight:600}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:60;
+  border-right:1px solid var(--rule-soft);display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;padding:var(--s5) 0;
+  background:color-mix(in srgb,var(--ground) 82%,transparent);backdrop-filter:blur(10px);
+}
+.rail__mark{font-family:var(--f-display);font-size:22px;font-weight:700;color:var(--brass);line-height:1}
+.rail__nav{display:flex;flex-direction:column;gap:var(--s5);align-items:center}
+.rail__dot{position:relative;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.rail__dot i{display:block;width:5px;height:5px;border-radius:50%;background:var(--faint);transition:.3s}
+.rail__dot:hover i,.rail__dot[aria-current="true"] i{background:var(--brass);transform:scale(1.7)}
+.rail__dot::after{
+  content:attr(data-name);position:absolute;left:130%;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brass);white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;
+}
+.rail__dot:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+.rail__meter{writing-mode:vertical-rl;font-family:var(--f-data);font-size:10px;letter-spacing:.2em;color:var(--faint)}
+.rail__prog{position:fixed;left:0;top:0;width:2px;background:var(--brass);z-index:61;height:0}
+
+.shell{margin-left:var(--rail);max-width:var(--maxw);padding:0 var(--pad)}
+section{position:relative}
+
+.sechead{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:var(--s5);align-items:start;padding-top:var(--s8);border-top:1px solid var(--rule)}
+.sechead__meta{display:flex;flex-direction:column;gap:var(--s2)}
+.sechead h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.6vw,54px);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.sechead p{margin:var(--s4) 0 0}
+
+/* ============ HERO ============ */
+.hero{
+  margin-left:var(--rail);min-height:100svh;position:relative;display:flex;flex-direction:column;
+  justify-content:center;padding:var(--s8) var(--pad) 0;max-width:var(--maxw);
+}
+#leak{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero__inner{position:relative;z-index:2;max-width:900px}
+.hero__kicker{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-bottom:var(--s6)}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-data);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--good);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 55%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.hero h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(46px,8.4vw,116px);line-height:.92;letter-spacing:-.04em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero__thesis{margin:var(--s5) 0 0;font-family:var(--f-display);font-weight:400;font-size:clamp(18px,2vw,27px);line-height:1.36;letter-spacing:-.015em;max-width:40ch;text-wrap:balance}
+.hero__sub{margin:var(--s5) 0 0;max-width:60ch;color:var(--muted);font-size:15px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;font-family:var(--f-data);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:.3s}
+.btn:hover{border-color:var(--brass);color:var(--brass)}
+.btn--solid{background:var(--brass);border-color:var(--brass);color:var(--ground);font-weight:600}
+.btn--solid:hover{background:transparent;color:var(--brass)}
+.btn kbd{font-family:var(--f-data);font-size:10px;border:1px solid currentColor;opacity:.6;padding:1px 5px}
+
+.strip{position:relative;z-index:2;margin-top:auto;padding-top:var(--s8);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr)}
+.strip__cell{padding:var(--s5) var(--s4) var(--s7) 0;border-right:1px solid var(--rule-soft)}
+.strip__cell:last-child{border-right:0}
+.strip__n{font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:clamp(20px,2.5vw,32px);color:var(--brass);letter-spacing:-.02em;line-height:1}
+.strip__l{margin-top:7px;font-family:var(--f-data);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);line-height:1.55}
+
+/* ============ PROBLEM CARDS ============ */
+.problems{padding:var(--s7) 0 var(--s9);display:flex;flex-direction:column;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin-top:var(--s7)}
+.pcard{background:var(--ground);padding:clamp(22px,3.2vw,44px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,3vw,52px)}
+.pcard__q{margin:0;font-family:var(--f-display);font-size:clamp(21px,2.5vw,32px);line-height:1.22;letter-spacing:-.02em;text-wrap:balance}
+.pcard__q::before{content:"“";color:var(--brass);margin-right:2px}
+.pcard__q::after{content:"”";color:var(--brass)}
+.pcard__who{margin:var(--s4) 0 0;font-family:var(--f-data);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.pcard__body{display:flex;flex-direction:column;gap:var(--s5)}
+.pblock h4{margin:0 0 7px;font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.pblock--truth h4{color:var(--alarm)}
+.pblock--fix h4{color:var(--brass)}
+.pblock p{margin:0;font-size:15px;line-height:1.62;color:var(--muted)}
+.pblock p strong{color:var(--ink);font-weight:600}
+
+/* ============ PANELS / CHARTS ============ */
+.panel{border:1px solid var(--rule);background:var(--panel);padding:clamp(20px,3vw,40px);box-shadow:var(--shadow)}
+.panel__cap{display:flex;flex-wrap:wrap;gap:var(--s4);justify-content:space-between;align-items:baseline;margin-bottom:var(--s6)}
+.panel__title{margin:0;font-family:var(--f-display);font-size:clamp(18px,2vw,24px);letter-spacing:-.015em}
+
+.chartwrap{position:relative;overflow-x:auto}
+/* viewBox drives the aspect ratio, so the chart scales down instead of forcing
+   the page wider. A CSS min-width here overflows the document on a phone. */
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--rule-soft);stroke-width:1}
+.chart .axis{fill:var(--faint);font-family:var(--f-data);font-size:10px;letter-spacing:.08em}
+.chart .lineMark{fill:none;stroke:var(--brass);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .endDot{fill:var(--brass)}
+.chart .hoverDot{fill:var(--brass);stroke:var(--panel);stroke-width:2}
+.chart .cross{stroke:var(--rule);stroke-width:1;stroke-dasharray:3 3}
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-115%);
+  background:var(--panel-2);border:1px solid var(--rule);padding:9px 12px;white-space:nowrap;
+  font-family:var(--f-data);font-size:11.5px;color:var(--ink);transition:opacity .15s;z-index:5;
+  box-shadow:var(--shadow);
+}
+.tip b{color:var(--brass);font-weight:500}
+.tip span{color:var(--faint);display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+
+/* funnel */
+.fstep{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:var(--s4);align-items:center;padding:var(--s3) 0}
+.fstep__k{font-family:var(--f-data);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fstep__note{margin-top:4px;font-size:10.5px;letter-spacing:.06em;color:var(--faint);text-transform:none;font-family:var(--f-data)}
+.fstep__bar{position:relative;height:36px;background:var(--sunk);border:1px solid var(--rule-soft)}
+.fstep__fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brass);border-radius:0 3px 3px 0;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.fstep__v{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-data);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor}
+.tag--leak{color:var(--alarm)}
+.tag--ok{color:var(--good)}
+
+.verdict{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:var(--s5)}
+.verdict h4{margin:0 0 6px;font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.verdict p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ============ DASHBOARD SHOWCASE ============ */
+.dash{display:flex;flex-direction:column;gap:var(--s6);padding:var(--s7) 0 var(--s9)}
+.dashcard{border:1px solid var(--rule);background:var(--panel)}
+.dashcard__top{padding:clamp(20px,3vw,36px);border-bottom:1px solid var(--rule-soft);display:grid;grid-template-columns:1fr auto;gap:var(--s5);align-items:start}
+.dashcard h3{margin:0;font-family:var(--f-display);font-size:clamp(23px,2.8vw,34px);letter-spacing:-.025em;line-height:1.1}
+.dashcard__url{margin:8px 0 0;font-family:var(--f-data);font-size:11.5px;color:var(--brass);letter-spacing:.04em}
+.dashcard__what{margin:var(--s4) 0 0;max-width:60ch;color:var(--muted);font-size:15px;line-height:1.62}
+/* 420px floor → two columns on desktop, one on narrow. A 280px floor made four
+   tracks and left the right third of the card empty. */
+.dashcard__body{padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:var(--s6) var(--s7)}
+.dashcol h4{margin:0 0 var(--s3);font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:500;padding-bottom:7px;border-bottom:1px solid var(--rule-soft)}
+.dashcol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+/* block + absolute marker — never display:grid here, or every loose text node
+   becomes its own grid item and the copy wraps one word per line */
+.dashcol li{font-size:14px;color:var(--muted);line-height:1.55;position:relative;padding-left:22px}
+.dashcol li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:1px;background:var(--brass-dim)}
+.dashcol strong{color:var(--ink);font-weight:600}
+/* must out-specify `.dashcol ul` (0,1,1), which sets flex-direction:column */
+.dashcol ul.modules,.modules{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.modules li{font-family:var(--f-data);font-size:11px;color:var(--muted);padding:4px 9px;border:1px solid var(--rule-soft);background:var(--sunk);position:static;line-height:1.4}
+.modules li::before{display:none}
+
+/* KPI demo tiles — the dashboards section *is* a dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin-bottom:var(--s6)}
+.kpi{background:var(--sunk);padding:var(--s4) var(--s5)}
+.kpi dt{font-family:var(--f-data);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.kpi dd{margin:7px 0 0;font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:clamp(17px,1.8vw,22px);color:var(--ink);letter-spacing:-.01em}
+.kpi .delta{font-size:11px;margin-left:7px;letter-spacing:.04em}
+.delta--up{color:var(--good)}
+.delta--down{color:var(--alarm)}
+
+/* ============ INFRASTRUCTURE DIAGRAM ============ */
+.infra{padding:var(--s7) 0 var(--s9)}
+.diagram{border:1px solid var(--rule);background:var(--panel);padding:clamp(18px,3vw,40px);margin-top:var(--s7);box-shadow:var(--shadow)}
+.tier{display:flex;flex-direction:column;gap:var(--s3)}
+.tier__label{font-family:var(--f-data);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.nodes{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.node{
+  border:1px solid var(--rule);background:var(--sunk);padding:var(--s4);
+  display:flex;flex-direction:column;gap:5px;position:relative;
+  transition:border-color .35s,transform .35s,background .35s;
+}
+.node:hover{border-color:var(--brass);transform:translateY(-3px);background:var(--panel-2)}
+.node b{font-family:var(--f-data);font-size:12px;color:var(--ink);font-weight:500;letter-spacing:.02em}
+.node span{font-size:11.5px;color:var(--faint);line-height:1.45}
+.node--proxy{background:var(--panel-2);border-color:var(--brass-dim)}
+.node--proxy b{color:var(--brass)}
+.node--mine{border-left:2px solid var(--brass)}
+.node--other{opacity:.62;border-style:dashed}
+
+/* vertical connector with a travelling pulse */
+.link{height:38px;position:relative;display:flex;justify-content:center}
+.link::before{content:"";width:1px;height:100%;background:var(--rule)}
+.link::after{
+  content:"";position:absolute;top:0;width:3px;height:3px;border-radius:50%;
+  background:var(--brass);box-shadow:0 0 7px var(--brass);
+  animation:drop 2.6s linear infinite;
+}
+.link--b::after{animation-delay:.9s}
+.link--c::after{animation-delay:1.8s}
+@keyframes drop{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(38px);opacity:0}}
+.link__tag{
+  position:absolute;left:50%;top:50%;transform:translate(14px,-50%);
+  font-family:var(--f-data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);white-space:nowrap;
+}
+.box{border:1px dashed var(--rule);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+.box__cap{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:baseline}
+.box__cap b{font-family:var(--f-data);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.box__cap span{font-family:var(--f-data);font-size:10.5px;color:var(--faint)}
+
+/* ============ DEPLOY RITUAL ============ */
+.ritual{margin-top:var(--s7);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+.step{background:var(--ground);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);position:relative;overflow:hidden}
+.step__n{font-family:var(--f-data);font-size:11px;letter-spacing:.16em;color:var(--brass)}
+.step h4{margin:0;font-family:var(--f-display);font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.step code{font-family:var(--f-data);font-size:11.5px;color:var(--brass);background:var(--sunk);padding:1px 5px;border:1px solid var(--rule-soft)}
+.step::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--brass);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.ritual.in .step::after{width:100%}
+.ritual.in .step:nth-child(2)::after{transition-delay:.14s}
+.ritual.in .step:nth-child(3)::after{transition-delay:.28s}
+.ritual.in .step:nth-child(4)::after{transition-delay:.42s}
+.ritual.in .step:nth-child(5)::after{transition-delay:.56s}
+.step--undo::after{background:var(--alarm)}
+.step--undo .step__n{color:var(--alarm)}
+
+/* ============ PHASES ============ */
+.phases{margin-top:var(--s7);border-top:1px solid var(--rule)}
+.phase{
+  display:grid;grid-template-columns:74px 1fr minmax(0,320px);gap:var(--s5);
+  padding:var(--s6) 0;border-bottom:1px solid var(--rule-soft);align-items:start;
+  transition:background .35s;
+}
+.phase:hover{background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.phase__n{font-family:var(--f-display);font-size:clamp(30px,3.4vw,44px);color:var(--brass-deep);line-height:.9;letter-spacing:-.03em}
+.phase h4{margin:0 0 8px;font-family:var(--f-display);font-size:clamp(19px,2.1vw,25px);letter-spacing:-.02em;line-height:1.2}
+.phase p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.62;max-width:56ch}
+.phase__out{border-left:1px solid var(--rule);padding-left:var(--s5)}
+.phase__out b{display:block;font-family:var(--f-data);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:7px;font-weight:500}
+.phase__out ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.phase__out li{font-size:13px;color:var(--muted);line-height:1.5;padding-left:14px;position:relative}
+.phase__out li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:1px;background:var(--brass-dim)}
+
+/* ============ SPLIT BAR (device share) ============ */
+.split{margin-top:var(--s6)}
+.split__track{display:flex;height:42px;border:1px solid var(--rule-soft);background:var(--sunk);overflow:hidden}
+.split__seg{height:100%;width:0;transition:width 1.5s cubic-bezier(.16,1,.3,1);position:relative}
+.split__seg--m{background:var(--brass)}
+.split__seg--d{background:var(--brass-deep);margin-left:2px}
+.split__seg--o{background:var(--rule);margin-left:2px}
+.split__key{display:flex;flex-wrap:wrap;gap:var(--s5);margin-top:var(--s4)}
+.split__k{display:flex;align-items:center;gap:8px;font-family:var(--f-data);font-size:11.5px;color:var(--muted)}
+.split__k i{width:10px;height:10px;flex:none}
+.split__k b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ============ AUDIT ============ */
+.audit{padding:var(--s7) 0 var(--s9);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:var(--s5);margin-top:var(--s7)}
+.finding{border:1px solid var(--rule);background:var(--panel);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.finding__sev{display:flex;align-items:center;gap:8px}
+.sev{font-family:var(--f-data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor}
+.sev--crit{color:var(--alarm)}
+.sev--high{color:var(--brass)}
+.finding__id{font-family:var(--f-data);font-size:10px;color:var(--faint);letter-spacing:.1em}
+.finding h4{margin:0;font-family:var(--f-display);font-size:19px;letter-spacing:-.015em;line-height:1.28}
+.finding p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.finding code{font-family:var(--f-data);font-size:12.5px;color:var(--brass);background:var(--sunk);padding:1px 5px;border:1px solid var(--rule-soft)}
+
+/* ============ CAPABILITY ============ */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin-top:var(--s7)}
+.cap{background:var(--ground);padding:var(--s5)}
+.cap h4{margin:0 0 var(--s3);font-family:var(--f-display);font-size:19px;letter-spacing:-.015em}
+.cap p{margin:0 0 var(--s4);font-size:14px;color:var(--muted);line-height:1.6}
+.cap ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.cap li{font-family:var(--f-data);font-size:11px;color:var(--faint);padding:3px 8px;border:1px solid var(--rule-soft)}
+
+/* ============ SHOWCASE — each tile is a live scrap of the real product ============ */
+.showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:var(--s5);margin-top:var(--s7)}
+.show{
+  border:1px solid var(--rule);background:var(--panel);text-align:left;
+  display:flex;flex-direction:column;overflow:hidden;position:relative;
+  transition:border-color .4s,transform .4s,box-shadow .4s;
+}
+.show:hover{border-color:var(--brass);transform:translateY(-4px);box-shadow:var(--shadow)}
+.show:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.show__stage{height:212px;position:relative;overflow:hidden;background:var(--sunk);border-bottom:1px solid var(--rule-soft)}
+.show__meta{padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.show__top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.show h3{margin:0;font-family:var(--f-display);font-size:23px;letter-spacing:-.02em;line-height:1.1}
+.show__kind{font-family:var(--f-data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);flex:none}
+.show p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+/* stretched link: the whole tile is clickable, but only one real button exists */
+.show__more{
+  margin-top:auto;padding-top:var(--s3);font-family:var(--f-data);font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--brass);
+  display:flex;align-items:center;gap:8px;text-align:left;
+}
+.show__more::before{content:"";position:absolute;inset:0;z-index:1}
+.show__more::after{content:"→";transition:transform .3s}
+.show:hover .show__more::after{transform:translateX(5px)}
+.show__more:focus-visible{outline:none}
+.show:has(.show__more:focus-visible){outline:2px solid var(--brass);outline-offset:3px}
+/* controls that must stay usable sit above the stretched link */
+.dial__row{position:relative;z-index:2}
+.dial__b{cursor:pointer}
+
+/* — 1 · leaner: a terminal that scans — */
+.term{position:absolute;inset:0;background:#17141F;display:flex;flex-direction:column;font-family:var(--f-data)}
+.term__bar{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#1E1A28;border-bottom:1px solid #2C2738}
+.term__bar i{width:8px;height:8px;border-radius:50%;background:#3A3346}
+.term__bar i:nth-child(1){background:#F0656B}.term__bar i:nth-child(2){background:#F0B93A}.term__bar i:nth-child(3){background:#5EC176}
+.term__bar span{margin-left:6px;font-size:10px;color:#8C859B;letter-spacing:.1em}
+.term__body{padding:11px 13px;font-size:11px;line-height:1.85;color:#E7E3F0;overflow:hidden}
+.term__cmd{margin:0 0 4px;color:#F0A93A}
+.term__cmd b{color:#64C6D6;font-weight:400}
+.caret{display:inline-block;width:7px;height:12px;background:#F0A93A;vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* transition to an explicit end state, not a keyframe — if motion is skipped for any
+   reason the line still ends up visible. nth-of-type, because the `$ leaner` <p> is child 1. */
+.term__line{
+  display:grid;grid-template-columns:9px 1fr;gap:8px;align-items:baseline;color:#8C859B;
+  opacity:0;transform:translateY(5px);
+  transition:opacity .45s ease,transform .45s ease;
+}
+.show.in .term__line{opacity:1;transform:none}
+.show.in .term__line:nth-of-type(1){transition-delay:.35s}
+.show.in .term__line:nth-of-type(2){transition-delay:.62s}
+.show.in .term__line:nth-of-type(3){transition-delay:.89s}
+.show.in .term__line:nth-of-type(4){transition-delay:1.16s}
+.term__line i{width:6px;height:6px;border-radius:50%;margin-top:5px}
+.term__line em{font-style:normal;color:#E7E3F0}
+
+/* — 2 · Sober Review: the 1.6s sunrise — */
+.sun{position:absolute;inset:0;overflow:hidden;background:#070B1C}
+.sun__night,.sun__day{position:absolute;inset:0;transition:opacity 1.6s cubic-bezier(.5,0,.2,1)}
+.sun__night{background:radial-gradient(120% 90% at 50% 115%,#2A1D5E 0%,#120E2E 45%,#070B1C 100%);opacity:1}
+.sun__day{background:linear-gradient(180deg,#BBD7F5 0%,#F3E4CE 62%,#FBF6EC 100%);opacity:0}
+.show.in .sun__night{opacity:0}
+.show.in .sun__day{opacity:1}
+.sun__star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.8;transition:opacity 1.1s}
+.show.in .sun__star{opacity:0}
+.sun__disc{
+  position:absolute;left:50%;bottom:-46px;width:92px;height:92px;border-radius:50%;
+  transform:translateX(-50%);background:radial-gradient(circle at 50% 50%,#FFF3D0,#F2A93C 62%,#E07A2A);
+  box-shadow:0 0 46px 14px rgba(242,169,60,.34);
+  transition:bottom 1.6s cubic-bezier(.5,0,.2,1);
+}
+.show.in .sun__disc{bottom:22px}
+.sun__label{
+  position:absolute;left:14px;bottom:12px;font-family:var(--f-data);font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:#9FB2D8;transition:color 1.6s;
+}
+.show.in .sun__label{color:#8A6A3A}
+.sun__idea{
+  position:absolute;left:14px;right:14px;top:16px;padding:9px 11px;border-radius:2px;
+  font-size:11.5px;line-height:1.5;font-family:var(--f-body);
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#DDE5FA;
+  backdrop-filter:blur(3px);transition:background 1.6s,border-color 1.6s,color 1.6s;
+}
+.show.in .sun__idea{background:rgba(255,255,255,.72);border-color:rgba(120,90,50,.24);color:#3A2E1E}
+.sun__verdict{
+  position:absolute;right:14px;bottom:12px;font-family:var(--f-data);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid;
+  opacity:0;transition:opacity .7s 1.3s;color:#C0472C;border-color:#C0472C;
+}
+.show.in .sun__verdict{opacity:1}
+
+/* — 3 · Gum-Gum: draggable rubber — */
+.gum{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 40%,var(--panel-2),var(--sunk))}
+.gum canvas{position:absolute;inset:0;width:100%;height:100%}
+.gum__hint{position:absolute;left:14px;bottom:12px;font-family:var(--f-data);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+/* — 4 · yapgap: the intensity dial — */
+.dial{position:absolute;inset:0;padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;background:var(--sunk)}
+.dial__msg{font-family:var(--f-display);font-size:17px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);transition:color .35s;min-height:70px}
+.dial__row{display:flex;gap:6px}
+.dial__b{
+  flex:1;padding:8px 4px;font-family:var(--f-data);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--rule);color:var(--faint);transition:.3s;
+}
+.dial__b[aria-pressed="true"]{border-color:var(--brass);color:var(--ground);background:var(--brass);font-weight:600}
+.dial__lvl{font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+
+/* — 5 · Veloura: the wash rail — */
+.wash{position:absolute;inset:0;display:flex}
+.wash__s{flex:1;position:relative;transition:flex .5s cubic-bezier(.16,1,.3,1)}
+.wash:hover .wash__s{flex:.72}
+.wash__s:hover{flex:2.1}
+/* vertical writing-mode, not a rotate() — a rotated absolute label overflows its
+   segment and gets clipped by the stage, swallowing the first characters */
+.wash__s span{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  writing-mode:vertical-rl;
+  font-family:var(--f-data);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.86);white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,.45);
+  transition:writing-mode .01s,letter-spacing .4s;
+}
+.wash__s:hover span{writing-mode:horizontal-tb;letter-spacing:.2em}
+.wash__seal{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;
+  background:#6B1F2A;border:2px solid #8B2331;display:grid;place-items:center;
+  font-family:var(--f-display);font-size:23px;color:#E8D7C3;box-shadow:0 6px 22px rgba(0,0,0,.45);
+  pointer-events:none;transition:transform .5s;
+}
+.show:hover .wash__seal{transform:translate(-50%,-50%) rotate(-9deg) scale(1.06)}
+
+/* — 6 · Shift Close: the drawer count — */
+.till{position:absolute;inset:0;padding:var(--s4) var(--s5);display:flex;flex-direction:column;gap:5px;background:var(--sunk);font-family:var(--f-data);font-size:11.5px}
+.till__r{
+  display:grid;grid-template-columns:1fr auto auto;gap:10px;color:var(--muted);
+  font-variant-numeric:tabular-nums;opacity:0;transform:translateY(4px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.show.in .till__r{opacity:1;transform:none}
+.show.in .till__r:nth-of-type(1){transition-delay:.2s}
+.show.in .till__r:nth-of-type(2){transition-delay:.36s}
+.show.in .till__r:nth-of-type(3){transition-delay:.52s}
+.show.in .till__r:nth-of-type(4){transition-delay:.68s}
+.till__r b{color:var(--ink);font-weight:500}
+.till__sum{margin-top:auto;padding-top:9px;border-top:1px solid var(--rule);display:grid;gap:4px}
+.till__l{display:flex;justify-content:space-between;color:var(--faint);font-variant-numeric:tabular-nums}
+.till__l b{color:var(--ink);font-weight:500}
+.till__var{display:flex;justify-content:space-between;color:var(--alarm);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s 1.1s}
+.show.in .till__var{opacity:1}
+
+/* ============ WORK LEDGER ============ */
+.ledger{padding:var(--s7) 0 var(--s9)}
+.ledger__head{display:grid;grid-template-columns:1fr 128px 96px;gap:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--rule);font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.ledger__head span:not(:first-child){text-align:right}
+.row{width:100%;text-align:left;display:grid;grid-template-columns:1fr 128px 96px;gap:var(--s4);align-items:baseline;padding:var(--s5) 0;border-bottom:1px solid var(--rule-soft);position:relative}
+.row::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--brass);transition:width .55s cubic-bezier(.16,1,.3,1)}
+.row:hover::before,.row:focus-visible::before{width:100%}
+.row:hover .row__name,.row:focus-visible .row__name{color:var(--brass)}
+.row:focus-visible{outline:none}
+.row__name{font-family:var(--f-display);font-size:clamp(20px,2.4vw,29px);font-weight:600;letter-spacing:-.02em;line-height:1.15;transition:color .3s}
+.row__what{display:block;margin-top:6px;font-size:14px;color:var(--muted);max-width:56ch;line-height:1.5}
+.row__cell{text-align:right;font-family:var(--f-data);font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.pill{display:inline-block;padding:3px 9px;font-family:var(--f-data);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule);color:var(--faint)}
+.pill--live{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.pill--live::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:middle}
+
+/* ============ END ============ */
+.end{margin-left:var(--rail);max-width:var(--maxw);padding:var(--s9) var(--pad);border-top:1px solid var(--rule)}
+.end h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(34px,7vw,92px);line-height:.94;letter-spacing:-.04em;text-wrap:balance}
+.end h2 em{color:var(--brass);font-style:italic}
+.end__lede{margin:var(--s5) 0 0;max-width:56ch;color:var(--muted);font-size:clamp(15px,1.3vw,18px)}
+.end__row{display:flex;flex-wrap:wrap;gap:var(--s6);margin-top:var(--s7);align-items:flex-end;justify-content:space-between}
+.end__links{display:flex;flex-direction:column;gap:var(--s3)}
+.end__links a{font-family:var(--f-data);font-size:13px;letter-spacing:.05em;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:color .25s}
+.end__links a:hover{color:var(--brass)}
+.end__links a::before{content:"";width:16px;height:1px;background:currentColor;transition:width .3s}
+.end__links a:hover::before{width:28px}
+.colophon{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--rule-soft);display:flex;flex-wrap:wrap;gap:var(--s4);justify-content:space-between;font-family:var(--f-data);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+
+/* ============ THEME PICKER ============ */
+.skins{position:fixed;right:var(--s5);bottom:var(--s5);z-index:70;display:flex;align-items:center;gap:var(--s2);padding:8px 10px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px)}
+.skins__l{font-family:var(--f-data);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+.skin{width:16px;height:16px;border:1px solid var(--rule);border-radius:50%;transition:.25s}
+.skin:hover{transform:scale(1.25)}
+.skin[aria-pressed="true"]{border-color:var(--brass);transform:scale(1.25);box-shadow:0 0 0 2px color-mix(in srgb,var(--brass) 28%,transparent)}
+
+/* ============ SPEC SHEET ============ */
+.sheet{position:fixed;inset:0;z-index:100;display:none;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(14px);overflow-y:auto;overscroll-behavior:contain}
+.sheet[data-open="true"]{display:block}
+.sheet__panel{max-width:900px;margin:0 auto;min-height:100%;background:var(--ground);border-left:1px solid var(--rule);border-right:1px solid var(--rule);padding:clamp(24px,5vw,60px);animation:sheetIn .5s cubic-bezier(.16,1,.3,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.sheet__top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s5);margin-bottom:var(--s6)}
+.sheet__close{font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:9px 14px;transition:.25s;flex:none}
+.sheet__close:hover{color:var(--brass);border-color:var(--brass)}
+.sheet h3{margin:0;font-family:var(--f-display);font-size:clamp(28px,5vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.sheet__lede{margin:var(--s5) 0 0;font-family:var(--f-display);font-size:clamp(17px,2vw,22px);line-height:1.42;color:var(--ink);max-width:46ch;text-wrap:balance}
+.sheet__facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr));gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin:var(--s7) 0}
+.fact{background:var(--ground);padding:var(--s4)}
+.fact dt{font-family:var(--f-data);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.fact dd{margin:6px 0 0;font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:15px;color:var(--brass)}
+.sheet__sub{font-family:var(--f-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin:var(--s7) 0 var(--s4);padding-bottom:var(--s2);border-bottom:1px solid var(--rule)}
+.notes{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s4)}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:var(--s3);font-size:15px;color:var(--muted);line-height:1.62}
+.notes li::before{content:"";width:14px;height:1px;background:var(--brass);margin-top:13px}
+.notes strong{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-family:var(--f-data);font-size:11.5px;color:var(--muted);padding:4px 9px;border:1px solid var(--rule-soft)}
+
+/* ============ CMDK ============ */
+.cmdk{position:fixed;inset:0;z-index:120;display:none;background:color-mix(in srgb,var(--ground) 72%,transparent);backdrop-filter:blur(8px)}
+.cmdk[data-open="true"]{display:block}
+.cmdk__box{max-width:600px;margin:14vh auto 0;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shadow);animation:sheetIn .3s cubic-bezier(.16,1,.3,1)}
+.cmdk__in{width:100%;padding:18px 20px;background:none;border:0;border-bottom:1px solid var(--rule);color:var(--ink);font-family:var(--f-data);font-size:14px;outline:none}
+.cmdk__in::placeholder{color:var(--faint)}
+.cmdk__list{max-height:48vh;overflow-y:auto;padding:6px}
+.cmdk__item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:11px 14px;text-align:left;color:var(--muted);font-size:14px;transition:.15s}
+.cmdk__item[data-active="true"]{background:var(--panel-2);color:var(--ink)}
+.cmdk__item[data-active="true"] .cmdk__k{color:var(--brass)}
+.cmdk__k{font-family:var(--f-data);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);flex:none}
+.cmdk__empty{padding:22px 14px;color:var(--faint);font-family:var(--f-data);font-size:12px}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+@media (max-width:980px){
+  .pcard{grid-template-columns:1fr}
+  .dashcard__top{grid-template-columns:1fr}
+  .phase{grid-template-columns:52px 1fr;gap:var(--s4)}
+  .phase__out{grid-column:2/-1;border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:var(--s4);margin-top:var(--s2)}
+}
+@media (max-width:640px){
+  .split__key{gap:var(--s3) var(--s4)}
+  .link{height:30px}
+  @keyframes drop{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+}
+@media (max-width:900px){
+  :root{--rail:0px}
+  .rail{display:none}
+  .hero,.shell,.end{margin-left:0}
+  .sechead{grid-template-columns:1fr;gap:var(--s3)}
+  .ledger__head{display:none}
+  .row{grid-template-columns:1fr auto;gap:var(--s2) var(--s4)}
+  .row__name{grid-column:1/-1}
+  .row__cell{text-align:left}
+  .row__cell--status{text-align:right}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip__cell{padding:var(--s4) var(--s4) var(--s5) 0;border-bottom:1px solid var(--rule-soft)}
+  .strip__cell:nth-child(2n){border-right:0}
+  .fstep{grid-template-columns:1fr;gap:7px}
+  .skins{left:var(--s4);right:var(--s4);justify-content:center}
+  .cmdk__box{margin:8vh var(--s4) 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+
+<div class="rail__prog" id="prog"></div>
+<aside class="rail" aria-label="Sections">
+  <div class="rail__mark">ح</div>
+  <nav class="rail__nav">
+    <button class="rail__dot" data-goto="problem" data-name="Problems" aria-label="Problems"><i></i></button>
+    <button class="rail__dot" data-goto="teardown" data-name="Teardown" aria-label="Teardown"><i></i></button>
+    <button class="rail__dot" data-goto="dashboards" data-name="Dashboards" aria-label="Dashboards"><i></i></button>
+    <button class="rail__dot" data-goto="infra" data-name="Infrastructure" aria-label="Infrastructure"><i></i></button>
+    <button class="rail__dot" data-goto="audit" data-name="Audits" aria-label="Audits"><i></i></button>
+    <button class="rail__dot" data-goto="ritual" data-name="Accountability" aria-label="Accountability"><i></i></button>
+    <button class="rail__dot" data-goto="process" data-name="Process" aria-label="Process"><i></i></button>
+    <button class="rail__dot" data-goto="build" data-name="Build" aria-label="What I build"><i></i></button>
+    <button class="rail__dot" data-goto="end" data-name="Contact" aria-label="Contact"><i></i></button>
+  </nav>
+  <div class="rail__meter" id="railMeter">00</div>
+</aside>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+  <canvas id="leak" aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <div class="hero__kicker">
+      <span class="live"><i></i>Systems live in production</span>
+      <span class="label label--muted">Gujranwala, Pakistan</span>
+    </div>
+
+    <h1>Where is the <em>money</em> going?</h1>
+
+    <p class="hero__thesis">Almost every shop I've worked with was losing money somewhere nobody was looking — and the dashboard they owned was never going to tell them.</p>
+
+    <p class="hero__sub">I build the commerce systems small businesses actually run on: the storefront, the admin cockpit, the delivery platform, the mobile app — and the analytics that finally answer the question above. Then I go and find the leak myself.</p>
+
+    <div class="hero__cta">
+      <button class="btn btn--solid" data-goto="problem">Show me the problems</button>
+      <button class="btn" id="openCmd">Search everything <kbd>⌘K</kbd></button>
+    </div>
+  </div>
+
+  <div class="strip" id="strip">
+    <div class="strip__cell"><div class="strip__n" data-count="62667859" data-prefix="Rs ">Rs 62,667,859</div><div class="strip__l">Processed in 12 months<br>through a store I run and analyse</div></div>
+    <div class="strip__cell"><div class="strip__n" data-count="8246">8,246</div><div class="strip__l">Orders delivered<br>cash on delivery, real customers</div></div>
+    <div class="strip__cell"><div class="strip__n" data-count="375950">375,950</div><div class="strip__l">Sessions analysed<br>to find one root cause</div></div>
+    <div class="strip__cell"><div class="strip__n">98.4%</div><div class="strip__l">Of buyers on a phone<br>which changes everything</div></div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- ============================ PROBLEMS ============================ -->
+  <section id="problem">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">What's actually wrong</span>
+        <span class="label label--muted">Five real ones</span>
+      </div>
+      <div>
+        <h2>The problem is almost never the thing you were told it was.</h2>
+        <p class="prose">These are the five I hear most from shop owners. In every case the obvious fix was the wrong fix — and the software was hiding it. Here's what's really happening, and what I build instead.</p>
+      </div>
+    </div>
+
+    <div class="problems rv">
+
+      <article class="pcard">
+        <div>
+          <p class="pcard__q">Sales fell off a cliff and nobody can tell me why.</p>
+          <p class="pcard__who">Owner · herbal store · orders down 57% in three months</p>
+        </div>
+        <div class="pcard__body">
+          <div class="pblock pblock--truth">
+            <h4>What's really happening</h4>
+            <p>The dashboard shows visits, likes and clicks going <em>up</em>, so everyone blames the checkout and starts rebuilding it. But a number with nothing to compare it against isn't information. Without the previous period beside it, and without a funnel showing which step lost people, you're guessing — expensively.</p>
+          </div>
+          <div class="pblock pblock--fix">
+            <h4>What I build</h4>
+            <p>One metrics engine where <strong>every single block carries its comparison period</strong> — previous period, previous week, month, year, or any custom window you pick. A funnel that shows exactly which step leaks. Channel attribution from UTM and referrer, so you know which ad actually paid for itself. Then I read it and tell you the answer in a sentence.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div>
+          <p class="pcard__q">Cash on delivery turns every order into a maybe.</p>
+          <p class="pcard__who">Reality across Pakistan · 69% of checkouts never complete</p>
+        </div>
+        <div class="pcard__body">
+          <div class="pblock pblock--truth">
+            <h4>What's really happening</h4>
+            <p>Off-the-shelf platforms are built for card payments, where checkout is the finish line. With COD the order is only a promise — it isn't real until someone answers the phone. Abandoned carts are invisible, the customer never made an account so you can't identify them, and refused deliveries quietly eat the margin without ever appearing in a report.</p>
+          </div>
+          <div class="pblock pblock--fix">
+            <h4>What I build</h4>
+            <p>Abandoned carts you can <strong>actually phone</strong> — checkout fields saved as they're typed, not on submit, with WhatsApp and call buttons on the row and a 30-minute rule so you don't harass someone still shopping. <strong>The phone number is the customer identity</strong>, not an email, because that's the only thing a COD buyer reliably gives you. And a server-enforced order flow with real returns accounting, so a refused delivery reverses the revenue instead of inflating it.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div>
+          <p class="pcard__q">I don't own my store. I rent it.</p>
+          <p class="pcard__who">Every shop on a monthly platform plan</p>
+        </div>
+        <div class="pcard__body">
+          <div class="pblock pblock--truth">
+            <h4>What's really happening</h4>
+            <p>You pay every month, and again on every order. You can't add the one rule your business actually runs on — free delivery over Rs 2,500, prepay only for international, a Buy Now button bigger than Add to Cart — because the platform doesn't have a setting for it. Your customer data lives in someone else's database and leaves when you do.</p>
+          </div>
+          <div class="pblock pblock--fix">
+            <h4>What I build</h4>
+            <p>The entire stack on <strong>a server you own</strong>. Your database, your rules, your data, no per-order cut. I provision the machine, put the storefront and the admin behind a reverse proxy with automatic HTTPS, and hand you a deploy script that reloads with zero downtime and never touches your database, uploads or environment file. Plus the runbook for whoever has to restart it at 2am.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div>
+          <p class="pcard__q">The dashboard you built is very impressive. I can't use it.</p>
+          <p class="pcard__who">The person who has to actually run the shop</p>
+        </div>
+        <div class="pcard__body">
+          <div class="pblock pblock--truth">
+            <h4>What's really happening</h4>
+            <p>Admin panels get built for the developer who wrote them. They're full of words like <em>session</em> and <em>SKU</em>, they open modal popups that lose your work, they use raw operating-system dropdowns that look broken on a phone, and they assume a mouse and a big screen. The owner opens it once, gets lost, and goes back to a notebook.</p>
+          </div>
+          <div class="pblock pblock--fix">
+            <h4>What I build</h4>
+            <p>Editors as <strong>full pages, not popups</strong>. Every dropdown replaced with a themed control that behaves identically on every device. Drill-downs everywhere, so a number is never a dead end — tap a product to see who bought it, tap a channel to see its devices, cities and orders. Seven theme modes because the person using it at midnight wants a dark screen. And it works on the phone in their hand, because that's the computer they own.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div>
+          <p class="pcard__q">Is it secure? …Probably?</p>
+          <p class="pcard__who">Nobody checks until after it matters</p>
+        </div>
+        <div class="pcard__body">
+          <div class="pblock pblock--truth">
+            <h4>What's really happening</h4>
+            <p>Small-business software ships with the permission system written but never enforced, one signing secret shared between customers and staff, and a login with unlimited password attempts. It works perfectly right up until it doesn't, and the first sign of trouble is real damage.</p>
+          </div>
+          <div class="pblock pblock--fix">
+            <h4>What I build</h4>
+            <p>I audit my own systems the way an attacker would, and I write the report in plain English — severity, exact file and line, what an attacker gets, and the fix. Then I close them: CSRF on every write, per-route rate limits, the first-boot password written to a root-only file instead of the logs, and error responses that stop leaking internals. <strong>Scroll down — the real findings are on this page.</strong></p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================ TEARDOWN ============================ -->
+  <section id="teardown">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">Case file · field work</span>
+        <span class="label label--muted">Live store · PKR</span>
+      </div>
+      <div>
+        <h2>Everyone blamed the checkout. The checkout was fine.</h2>
+        <p class="prose">A live herbal store doing real volume. Revenue peaked at <strong>Rs 23.5 million in a single month</strong>, then fell for three months straight. The instinct was to rebuild checkout. I pulled the numbers first — a full year of them — and they pointed somewhere else entirely.</p>
+      </div>
+    </div>
+
+    <div class="panel rv" style="margin-top:var(--s7)">
+      <div class="panel__cap">
+        <div>
+          <h3 class="panel__title">Total sales by month</h3>
+          <p style="margin:6px 0 0;font-family:var(--f-data);font-size:11px;color:var(--faint);letter-spacing:.06em">PKR · store opened March 2026 · hover for detail</p>
+        </div>
+        <span class="label label--muted">Rs 62,667,859 total</span>
+      </div>
+      <div class="chartwrap">
+        <svg class="chart" id="revChart" role="img" aria-label="Total sales by month in PKR: March 4.7 million, April 23.5 million, May 13.7 million, June 11.9 million, July 8.9 million"></svg>
+        <div class="tip" id="revTip"></div>
+      </div>
+    </div>
+
+    <div class="panel rv" style="margin-top:var(--s6)" id="funnelPanel">
+      <div class="panel__cap">
+        <div>
+          <h3 class="panel__title">Where the year's traffic actually went</h3>
+          <p style="margin:6px 0 0;font-family:var(--f-data);font-size:11px;color:var(--faint);letter-spacing:.06em">375,950 sessions · 12 months · bars scaled to session volume</p>
+        </div>
+      </div>
+
+      <div class="fstep">
+        <div class="fstep__k">Sessions<div class="fstep__note">Everyone who arrived</div></div>
+        <div class="fstep__bar"><div class="fstep__fill" data-w="100"></div><span class="fstep__v">375,950</span></div>
+      </div>
+      <div class="fstep">
+        <div class="fstep__k">Added to cart <span class="tag tag--leak">The leak</span><div class="fstep__note">7.7% of sessions</div></div>
+        <div class="fstep__bar"><div class="fstep__fill" data-w="7.7"></div><span class="fstep__v">28,785</span></div>
+      </div>
+      <div class="fstep">
+        <div class="fstep__k">Reached checkout <span class="tag tag--ok">Healthy</span><div class="fstep__note">87.6% of carts carried through</div></div>
+        <div class="fstep__bar"><div class="fstep__fill" data-w="6.7"></div><span class="fstep__v">25,210</span></div>
+      </div>
+      <div class="fstep">
+        <div class="fstep__k">Completed<div class="fstep__note">30.5% of checkouts — normal for cash on delivery</div></div>
+        <div class="fstep__bar"><div class="fstep__fill" data-w="2.04"></div><span class="fstep__v">7,681</span></div>
+      </div>
+
+      <div class="split" id="splitBlock">
+        <span class="label label--muted">Who those 375,950 sessions came from</span>
+        <div class="split__track" role="img" aria-label="Device share: mobile 98.4 percent, desktop 1.2 percent, tablet and other 0.4 percent">
+          <div class="split__seg split__seg--m" data-w="98.4"></div>
+          <div class="split__seg split__seg--d" data-w="1.2"></div>
+          <div class="split__seg split__seg--o" data-w="0.4"></div>
+        </div>
+        <div class="split__key">
+          <span class="split__k"><i style="background:var(--brass)"></i>Mobile <b>370,013 · 98.4%</b></span>
+          <span class="split__k"><i style="background:var(--brass-deep)"></i>Desktop <b>4,339 · 1.2%</b></span>
+          <span class="split__k"><i style="background:var(--rule)"></i>Tablet &amp; other <b>1,598 · 0.4%</b></span>
+        </div>
+        <p style="margin:var(--s4) 0 0;font-size:14px;color:var(--muted);max-width:70ch;line-height:1.6">This is why I argue about mobile so much. Desktop is a rounding error — <strong style="color:var(--ink)">out of every thousand buyers, twelve are on a computer</strong>. A design reviewed on a laptop is a design almost nobody will ever see.</p>
+      </div>
+
+      <div class="verdict">
+        <div>
+          <h4>What the funnel proved</h4>
+          <p><strong>87.6% of carts reached checkout.</strong> That step was never broken. Nine in ten visitors left before they ever saw it — so the loss was upstream, in the traffic itself.</p>
+        </div>
+        <div>
+          <h4>Root cause · one</h4>
+          <p>Every active ad campaign was running a <strong>Link Clicks</strong> objective, optimising for Instagram profile visits. Not sales. The algorithm was buying precisely what it had been asked to buy.</p>
+        </div>
+        <div>
+          <h4>Root cause · two</h4>
+          <p>The purchase pixel was dead. Sales campaigns reported zero website purchases and no return on ad spend — so the platform <strong>could not learn what a buyer looked like</strong>, and filled the funnel with prize-hunters from a lucky-draw giveaway.</p>
+        </div>
+        <div>
+          <h4>The fix, in order</h4>
+          <p>Revive the pixel with server-side events → switch the objective to Sales → cut cash-on-delivery checkout friction → recover abandoned checkouts. In that order, because each step is worthless without the one before it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ DASHBOARDS ============================ -->
+  <section id="dashboards">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">The cockpits</span>
+        <span class="label label--muted">Three, all different</span>
+      </div>
+      <div>
+        <h2>Anyone can build a storefront. The dashboard is the hard part.</h2>
+        <p class="prose">The storefront is the easy half — it shows products and takes an order. The admin is where the business actually lives: stock, staff, riders, suppliers, returns, money, and the truth about all of it. These are three I've built, and they're deliberately not the same thing twice.</p>
+      </div>
+    </div>
+
+    <div class="dash">
+
+      <!-- 1 -->
+      <article class="dashcard rv">
+        <div class="dashcard__top">
+          <div>
+            <h3>The analytics cockpit</h3>
+            <p class="dashcard__url">Pakiza Duakhana · custom storefront + admin · live on a VPS</p>
+            <p class="dashcard__what">Built for one question: <em>where did the money go, and compared to when?</em> One endpoint feeds every block on every page, and every number arrives with its own comparison period attached. Sixteen analytics blocks, all drillable.</p>
+          </div>
+        </div>
+        <div class="dashcard__body">
+          <div style="grid-column:1/-1">
+            <dl class="kpis">
+              <div class="kpi"><dt>Gross sales</dt><dd>Rs 4.7M<span class="delta delta--up">▲ 12%</span></dd></div>
+              <div class="kpi"><dt>Orders</dt><dd>531<span class="delta delta--up">▲ 8%</span></dd></div>
+              <div class="kpi"><dt>Returning rate</dt><dd>18.4%<span class="delta delta--down">▼ 2%</span></dd></div>
+              <div class="kpi"><dt>Conversion</dt><dd>2.04%<span class="delta delta--down">▼ 0.3%</span></dd></div>
+            </dl>
+            <p style="margin:0 0 var(--s5);font-family:var(--f-data);font-size:10.5px;color:var(--faint);letter-spacing:.08em">↑ every tile carries its delta against the comparison window — that's the whole design principle</p>
+          </div>
+          <div class="dashcol">
+            <h4>What makes it different</h4>
+            <ul>
+              <li><strong>Comparison is not a feature, it's the foundation.</strong> Previous period, week, month, year or a custom date range — and the choice is remembered per panel.</li>
+              <li><strong>Automatic granularity.</strong> Pick two days or less and it switches to hourly buckets with the date under each hour; anything longer goes daily. Gaps are filled so a quiet day reads as zero, not as a missing point.</li>
+              <li><strong>Bots and data centres are excluded from your geography.</strong> Most dashboards proudly report visitors from Ashburn, Virginia. Those are servers. Mine filters them out before you ever see the city list.</li>
+              <li><strong>Returning customers are matched by phone number</strong>, resolved with a query that checks whether that phone ordered before this period began — because a cash-on-delivery buyer never makes an account.</li>
+            </ul>
+          </div>
+          <div class="dashcol">
+            <h4>The sixteen blocks</h4>
+            <ul class="modules">
+              <li>Gross sales</li><li>Net sales</li><li>Total sales</li><li>Cancelled value</li><li>Shipping</li><li>Orders</li><li>Fulfilled</li><li>Average order value</li><li>Returning rate</li><li>Conversion over time</li><li>Funnel</li><li>Sales by product</li><li>Devices</li><li>Cities</li><li>Channels</li><li>Landing pages</li>
+            </ul>
+            <h4 style="margin-top:var(--s5)">Also in the box</h4>
+            <ul>
+              <li>Order status flow enforced on the server, with terminal states and reversal accounting on returns</li>
+              <li>Bulk status changes, printable packing slips, manual order entry</li>
+              <li>Abandoned-cart segment with WhatsApp and call actions</li>
+              <li>Products with variants, per-variant photos, discounts and display position</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="dashcard rv">
+        <div class="dashcard__top">
+          <div>
+            <h3>The operations platform</h3>
+            <p class="dashcard__url">Pakiza Mart · api.pakizawp.cloud + admin.pakizawp.cloud · live</p>
+            <p class="dashcard__what">This one isn't a shop admin — it's close to a small ERP. Three parts sharing one database: a Flutter app in customers' hands, a Next.js dashboard for staff, and an API behind both. It runs grocery delivery: inventory, suppliers, purchase orders, riders, vehicles, delivery zones, payouts and returns.</p>
+          </div>
+        </div>
+        <div class="dashcard__body">
+          <div class="dashcol" style="grid-column:1/-1">
+            <h4>Twenty-six modules in the admin</h4>
+            <ul class="modules">
+              <li>Dashboard</li><li>Orders</li><li>Customers</li><li>Inventory</li><li>Stock movements</li><li>Stock ledger</li><li>Low-stock alerts</li><li>Purchase orders</li><li>Suppliers</li><li>Offers</li><li>Promo codes</li><li>Returns</li><li>Riders</li><li>Rider audit</li><li>Vehicles</li><li>Zones</li><li>Tracking</li><li>Payouts</li><li>Leaderboard</li><li>Staff</li><li>Roles</li><li>Approvals</li><li>Audit logs</li><li>Notifications</li><li>Reports</li><li>Settings</li>
+            </ul>
+          </div>
+          <div class="dashcol">
+            <h4>The architecture</h4>
+            <ul>
+              <li><strong>Three clients, one truth.</strong> The customer app and the staff dashboard talk to the same API over separate subdomains, backed by one database, so stock can't disagree with itself.</li>
+              <li><strong>Twenty-seven data models</strong> covering the whole operation — from a purchase order line to a rider's maintenance log to an entry in the accounting ledger.</li>
+              <li><strong>Deployed as containers</strong> from a private image registry, routed by a proxy that terminates HTTPS and sends each subdomain to its own container — sharing one server with two unrelated applications.</li>
+              <li><strong>Images on object storage, push notifications to phones, one-time codes over email</strong> — the boring infrastructure that makes an app feel finished.</li>
+            </ul>
+          </div>
+          <div class="dashcol">
+            <h4>The operations problems it solves</h4>
+            <ul>
+              <li><strong>Stock that reconciles.</strong> Every movement is a ledger row, so the number on screen can always be explained by the rows behind it.</li>
+              <li><strong>Riders you can actually manage</strong> — assignment, live tracking, an audit trail of what each one did, and payouts calculated from it.</li>
+              <li><strong>Approvals and audit logs</strong>, so a staff member's action is recorded and a sensitive one needs a second pair of eyes.</li>
+              <li><strong>Roles with real permissions</strong> — see the audit below for what happens when that part is only half-built.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="dashcard rv">
+        <div class="dashcard__top">
+          <div>
+            <h3>The international storefront</h3>
+            <p class="dashcard__url">A&amp;H Knives · ahknives.com · live, taking card payments</p>
+            <p class="dashcard__what">Handmade blades sold overseas — a completely different problem from cash on delivery. Real cards, real fraud risk, an age gate, and buyers who will never phone you. Self-hosted rather than on a managed platform, sharing one server with the other two systems.</p>
+          </div>
+        </div>
+        <div class="dashcard__body">
+          <div class="dashcol">
+            <h4>In the admin</h4>
+            <ul>
+              <li>KPI cards with <strong>sparklines and a percentage delta</strong> against the previous period, each linking through to the orders behind it</li>
+              <li>Orders with status changes and tracking-number entry that emails the customer</li>
+              <li>Products, categories, banners, reviews and editable site content — so the owner changes their own copy without calling me</li>
+              <li>A self-service account page, because the first thing an owner needs is their own password</li>
+            </ul>
+          </div>
+          <div class="dashcol">
+            <h4>The hard parts</h4>
+            <ul>
+              <li><strong>Checkout had to be rebuilt mid-flight.</strong> The embedded card form never rendered in any environment — it hung on the loader forever. I moved the whole flow to hosted checkout sessions built server-side, and it worked the same week.</li>
+              <li><strong>The webhook is idempotent</strong>, because two different events can both mean "this order is paid" and only one of them may arrive.</li>
+              <li><strong>Prices are recomputed on the server.</strong> Nothing the browser says about money is trusted.</li>
+              <li><strong>Password reset that can't be used to find customers</strong> — hashed single-use tokens, one hour, and the same response whether or not the account exists.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================ INFRASTRUCTURE ============================ -->
+  <section id="infra">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">The infrastructure</span>
+        <span class="label label--muted">One box · five systems</span>
+      </div>
+      <div>
+        <h2>I don't just write the app. I run the machine it lives on.</h2>
+        <p class="prose">Most developers hand you a repository and wish you luck. Everything below runs on <strong>one Hostinger VPS I provision, secure and deploy to myself</strong> — five unrelated production systems, each on its own domain with its own database, sharing one server without touching each other. No Vercel, no managed platform, no monthly per-order cut.</p>
+      </div>
+    </div>
+
+    <div class="infra">
+      <div class="diagram rv">
+
+        <div class="tier">
+          <span class="tier__label">Who's asking</span>
+          <div class="nodes">
+            <div class="node"><b>Customers' phones</b><span>Flutter app · 98% of all traffic</span></div>
+            <div class="node"><b>Staff browsers</b><span>Admin dashboards</span></div>
+            <div class="node"><b>Overseas buyers</b><span>Card checkout, age-gated</span></div>
+          </div>
+        </div>
+
+        <div class="link"><span class="link__tag">HTTPS</span></div>
+
+        <div class="tier">
+          <span class="tier__label">The front door</span>
+          <div class="nodes">
+            <div class="node node--proxy" style="grid-column:1/-1">
+              <b>kamal-proxy · nginx · Let's Encrypt</b>
+              <span>Owns ports 80 and 443. Terminates TLS, renews certificates automatically, and routes each domain to its own container. Keeps the old container serving if a new one fails its health check — so a bad deploy never takes the site down.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="link link--b"></div>
+
+        <div class="tier">
+          <span class="tier__label">What's running on it</span>
+          <div class="box">
+            <div class="box__cap">
+              <b>Hostinger VPS · Ubuntu · 2 vCPU / 8 GB / 100 GB NVMe</b>
+              <span>ufw: only SSH and web open · fail2ban bans SSH brute-force</span>
+            </div>
+            <div class="nodes">
+              <div class="node node--mine"><b>pakiza-backend</b><span>Node · Express · Prisma<br>api.pakizawp.cloud</span></div>
+              <div class="node node--mine"><b>pakiza-admin</b><span>Next.js → nginx<br>admin.pakizawp.cloud</span></div>
+              <div class="node node--mine"><b>ronin-forge</b><span>Next.js · Postgres<br>ahknives.com</span></div>
+              <div class="node node--mine"><b>pakiza CW + AW</b><span>Express · SQLite · pm2<br>storefront + admin</span></div>
+              <div class="node node--other"><b>devhashpos</b><span>Rails POS · separate DB<br>shares the box only</span></div>
+            </div>
+            <div class="nodes">
+              <div class="node" style="grid-column:1/-1"><b>Persistent volumes</b><span>Databases and uploaded images live on named volumes outside the containers — a code deploy or a rollback never touches them. Health checks every 30 seconds; pm2 restarts a process that passes 400 MB.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="link link--c"></div>
+
+        <div class="tier">
+          <span class="tier__label">What it talks to</span>
+          <div class="nodes">
+            <div class="node"><b>Cloudflare R2</b><span>Product and profile images</span></div>
+            <div class="node"><b>Firebase FCM</b><span>Push to customers' phones</span></div>
+            <div class="node"><b>SMTP</b><span>One-time codes and receipts</span></div>
+            <div class="node"><b>GHCR</b><span>Private image registry</span></div>
+            <div class="node"><b>Stripe</b><span>Hosted card checkout</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="rv" style="margin-top:var(--s7)">
+        <span class="label">Why it's built on one box</span>
+        <div class="caps" style="margin-top:var(--s4)">
+          <div class="cap">
+            <h4>It costs one server</h4>
+            <p>Five systems, one monthly bill, no per-order platform fee and no surprise scaling invoice. For a business doing Rs 5 million a month, that difference is the margin.</p>
+          </div>
+          <div class="cap">
+            <h4>Nothing is shared that shouldn't be</h4>
+            <p>Each system has its own database, its own domain and its own container. The point-of-sale app on the same box can't see the store's data and never has.</p>
+          </div>
+          <div class="cap">
+            <h4>You own every part of it</h4>
+            <p>Your server, your database file, your images, your customer list. If you stop working with me tomorrow, nothing of yours is locked behind someone else's account.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ AUDIT ============================ -->
+  <section id="audit">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">Proof of rigour</span>
+        <span class="label label--muted">My own systems</span>
+      </div>
+      <div>
+        <h2>I attack my own work, and I write down what I find.</h2>
+        <p class="prose">Most developers will never show you this. These are genuine findings from a written security and performance review I ran against my own platform — severity, exact file and line, what an attacker gets, and the direction for the fix. Nothing here was quietly deleted. This is what I hand a client, and it's the difference between software that works and software that holds.</p>
+      </div>
+    </div>
+
+    <div class="audit rv">
+      <article class="finding">
+        <div class="finding__sev"><span class="sev sev--crit">Critical</span><span class="finding__id">C2 · privilege escalation</span></div>
+        <h4>A customer's login could open the admin API.</h4>
+        <p>Customer tokens and staff tokens were signed with the same secret, and the admin guard only checked that a token was <em>valid</em> — never that it belonged to staff. Anyone who signed up in the mobile app could call the admin endpoints and read or change orders, products and customers.</p>
+        <p><strong>Direction:</strong> reject customer roles at the guard, or give the two audiences separate secrets entirely.</p>
+      </article>
+
+      <article class="finding">
+        <div class="finding__sev"><span class="sev sev--crit">Critical</span><span class="finding__id">C1 · missing enforcement</span></div>
+        <h4>The permission system existed, but nothing enforced it.</h4>
+        <p>Roles and permissions were fully defined and used to seed the database — then never checked on a single route. The limits existed only in the web interface, so a "viewer" account could create staff and delete products just by calling the API directly.</p>
+        <p><strong>Direction:</strong> enforce permissions per route on the server, where the user can't reach them.</p>
+      </article>
+
+      <article class="finding">
+        <div class="finding__sev"><span class="sev sev--crit">Critical</span><span class="finding__id">C3 · fail-open secret</span></div>
+        <h4>A missing secret silently became a public one.</h4>
+        <p>The signing key fell back to a well-known default string if the environment variable was ever absent. One misconfiguration on deploy and anyone could forge an owner token — a total compromise with no error and no warning.</p>
+        <p><strong>Direction:</strong> refuse to start without it. Fail closed, loudly, at boot.</p>
+      </article>
+
+      <article class="finding">
+        <div class="finding__sev"><span class="sev sev--high">High</span><span class="finding__id">H1 · brute force</span></div>
+        <h4>The owner's password could be guessed at full speed.</h4>
+        <p>No rate limit, no lockout, no delay on the admin login — or on customer login, password reset and the six-digit one-time code, which had a five-minute window and no cap on attempts.</p>
+        <p><strong>Direction:</strong> throttle per IP and per account, and invalidate a code after a handful of wrong tries.</p>
+      </article>
+
+      <article class="finding">
+        <div class="finding__sev"><span class="sev sev--high">High</span><span class="finding__id">P1 · database ceiling</span></div>
+        <h4>The database allows one writer at a time.</h4>
+        <p>Fine for a launch, fatal at scale: with a thousand daily users placing orders while staff write to the admin, writes queue and start failing outright. Indexes don't fix it — the storage engine does.</p>
+        <p><strong>Direction:</strong> migrate to Postgres before growth, not after the first locked-database morning.</p>
+      </article>
+
+      <article class="finding">
+        <div class="finding__sev"><span class="sev sev--high">High</span><span class="finding__id">P2 · N+1 and indexes</span></div>
+        <h4>One page reloaded the entire product table, once per supplier.</h4>
+        <p>Twenty suppliers meant twenty full scans in a single request. Alongside it, the schema carried <strong>zero indexes</strong> — so every customer email login, every order history and every status filter was a full-table scan.</p>
+        <p><strong>Direction:</strong> load once and count in memory; index every foreign key and every column used to sort or filter.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ THE RITUAL ============================ -->
+  <section id="ritual">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">Accountability</span>
+        <span class="label label--muted">Every deploy, no exceptions</span>
+      </div>
+      <div>
+        <h2>Nothing goes live without an undo button.</h2>
+        <p class="prose">The reason I can change a live store in the middle of a trading day without sweating is that the same five steps run every single time. They're scripts, not intentions — so they can't be skipped when I'm in a hurry.</p>
+      </div>
+    </div>
+
+    <div class="ritual rv" id="ritualSteps">
+      <div class="step">
+        <span class="step__n">01</span>
+        <h4>Back up the data</h4>
+        <p>A timestamped copy of the live database, kept on the server <em>and</em> pulled down to my own machine. The last ten are retained.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">02</span>
+        <h4>Snapshot the version</h4>
+        <p>The currently running app is tagged <code>:rollback</code> before anything replaces it. That tag is the road back.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">03</span>
+        <h4>Deploy</h4>
+        <p>Code syncs up, dependencies install, the process reloads with zero downtime. Your database, uploads and secrets are excluded from the sync and never overwritten.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">04</span>
+        <h4>Prove it's alive</h4>
+        <p>A smoke test hits the real URLs: is the product list returning products, is the admin loading — and <strong>does the admin API still refuse an unauthenticated request?</strong></p>
+      </div>
+      <div class="step step--undo">
+        <span class="step__n">05</span>
+        <h4>Undo, if red</h4>
+        <p>One command restores the previous known-good version. It does not touch the database — rolling the app back keeps every order placed since.</p>
+      </div>
+    </div>
+
+    <div class="panel rv" style="margin-top:var(--s6)">
+      <div class="panel__cap">
+        <h3 class="panel__title">The detail I'd want you to notice</h3>
+      </div>
+      <div class="dashcard__body" style="padding:0">
+        <div class="dashcol">
+          <h4>A test that remembers a bug</h4>
+          <ul>
+            <li>My own security review found that <strong>a customer's login token could open the admin API</strong>. I fixed it — and then wrote the smoke test so it asserts the admin endpoint returns <code>401</code> to an unauthenticated caller.</li>
+            <li>That check runs on every deploy forever. <strong>If that bug ever comes back, the deploy goes red before a customer ever sees it.</strong> A fix protects you once; a test protects you permanently.</li>
+          </ul>
+        </div>
+        <div class="dashcol">
+          <h4>Even the undo is undoable</h4>
+          <ul>
+            <li>Restoring the database takes a snapshot of the current data <em>before</em> it overwrites anything — so a restore made in a panic can itself be reversed.</li>
+            <li>The proxy keeps the previous container serving traffic if the new one fails its health check, so a broken deploy degrades to "nothing changed" rather than "the shop is down".</li>
+            <li>Firewall open on SSH and web only; fail2ban bans repeated SSH guesses; the first-boot admin password is written to a root-only file instead of the logs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOW I WORK ============================ -->
+  <section id="process">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">How a project runs</span>
+        <span class="label label--muted">Six phases</span>
+      </div>
+      <div>
+        <h2>I start with your numbers, not your wireframe.</h2>
+        <p class="prose">A build that begins with screens produces a pretty thing nobody uses. A build that begins with <em>where the money leaks and which rule your business actually runs on</em> produces something that pays for itself. These phases are in this order for a reason — each one is worth less without the one before it.</p>
+      </div>
+    </div>
+
+    <div class="phases rv">
+      <article class="phase">
+        <div class="phase__n">01</div>
+        <div>
+          <h4>Read the numbers first</h4>
+          <p>Before a line of code, I go through whatever data already exists — the analytics, the ad account, the order history — and find where the money is actually going. Often this alone changes what we should build. Sometimes it means you need a fix, not a rebuild, and I'll say so.</p>
+        </div>
+        <div class="phase__out">
+          <b>You get</b>
+          <ul><li>A funnel with the leaking step named</li><li>A written diagnosis in plain language</li><li>A fix list in priority order</li></ul>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">02</div>
+        <div>
+          <h4>Write down the rules that are actually yours</h4>
+          <p>Free delivery over Rs 2,500. Cash on delivery inside Pakistan, prepay outside it. Buy Now bigger than Add to Cart. These are the things no platform has a setting for, and they're the whole reason a custom build is worth it. We agree them before anything is built, and they go into the code as rules, not as guesses.</p>
+        </div>
+        <div class="phase__out">
+          <b>You get</b>
+          <ul><li>Your business rules, written down</li><li>Payment and delivery logic decided</li><li>A definition of done we both signed off</li></ul>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">03</div>
+        <div>
+          <h4>Build the spine</h4>
+          <p>The database schema, the checkout that takes money transactionally, stock that locks so you can't oversell, and the tracking that will later feed every chart. Boring, invisible, and the part everything else stands on. I build it first because retrofitting it costs five times as much.</p>
+        </div>
+        <div class="phase__out">
+          <b>You get</b>
+          <ul><li>Schema and a working order flow</li><li>Transactional checkout with stock locks</li><li>Event tracking from day one</li></ul>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">04</div>
+        <div>
+          <h4>Build the cockpit you'll actually open</h4>
+          <p>The storefront is for your customers; the admin is for you, and it's the thing that decides whether this project was worth the money. Comparison on every number, drill-downs to the orders behind them, and language you already use. I build it with your phone in mind, because that's where you'll read it.</p>
+        </div>
+        <div class="phase__out">
+          <b>You get</b>
+          <ul><li>Analytics with real comparisons</li><li>Orders, products, customers, content</li><li>Everything usable on a phone</li></ul>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">05</div>
+        <div>
+          <h4>Attack it before anyone else does</h4>
+          <p>A written security and performance review of what we just built — permissions actually enforced, logins throttled, secrets that fail closed, indexes on every column you filter by. Severity, file, line, impact, fix. You get the report whether or not it's flattering.</p>
+        </div>
+        <div class="phase__out">
+          <b>You get</b>
+          <ul><li>A written audit, findings ranked</li><li>Fixes applied and re-tested</li><li>Load headroom stated honestly</li></ul>
+        </div>
+      </article>
+
+      <article class="phase">
+        <div class="phase__n">06</div>
+        <div>
+          <h4>Hand it over so you're not dependent on me</h4>
+          <p>Your server, provisioned and locked down. Backups, rollback and smoke tests as scripts you can run yourself. A runbook written for a person at 2am, not for a developer. If you later hire someone else, they can pick it up — and that's the point.</p>
+        </div>
+        <div class="phase__out">
+          <b>You get</b>
+          <ul><li>Server, domain and HTTPS live</li><li>Backup / rollback / smoke-test scripts</li><li>A runbook in plain English</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ WHAT I BUILD ============================ -->
+  <section id="build">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">What you get</span>
+        <span class="label label--muted">End to end</span>
+      </div>
+      <div>
+        <h2>One person, the whole system.</h2>
+        <p class="prose">You don't have to hire a frontend developer, a backend developer, a mobile developer, someone for the server and someone else to read the analytics. I've shipped all of it, and the pieces are designed together — which is why they fit.</p>
+      </div>
+    </div>
+
+    <div class="caps rv">
+      <div class="cap">
+        <h4>Storefronts that sell</h4>
+        <p>Mobile-first because your buyers are on phones. Cash on delivery, wallets and cards. Cart drawer, live search, reviews, variants — and the business rules that are actually yours.</p>
+        <ul><li>Next.js</li><li>Express + EJS</li><li>Tailwind</li><li>Shopify</li></ul>
+      </div>
+      <div class="cap">
+        <h4>Admin cockpits</h4>
+        <p>The part that decides whether the software gets used. Comparison on every number, drill-downs everywhere, full-page editors, themed controls, and language the owner already speaks.</p>
+        <ul><li>Analytics engines</li><li>Funnels</li><li>Attribution</li><li>Roles</li></ul>
+      </div>
+      <div class="cap">
+        <h4>Mobile apps</h4>
+        <p>Android apps in your customers' hands and a dashboard in yours. Installed by scanning a link when a store review would cost you a week.</p>
+        <ul><li>Flutter</li><li>React Native</li><li>PWA</li><li>Push</li></ul>
+      </div>
+      <div class="cap">
+        <h4>Delivery operations</h4>
+        <p>Inventory that reconciles, purchase orders, suppliers, riders with live tracking and payouts, delivery zones, returns, approvals and an audit trail behind all of it.</p>
+        <ul><li>Prisma</li><li>PostgreSQL</li><li>Stock ledger</li><li>Zones</li></ul>
+      </div>
+      <div class="cap">
+        <h4>Servers you own</h4>
+        <p>I provision the machine, put HTTPS in front, and leave you a zero-downtime deploy script that never touches your database, uploads or secrets — plus the runbook.</p>
+        <ul><li>Docker</li><li>pm2 + nginx</li><li>Let's Encrypt</li><li>Backups</li></ul>
+      </div>
+      <div class="cap">
+        <h4>Finding the leak</h4>
+        <p>The part most people skip. I read the funnel, the channels and the ad account, and tell you where the money is going — before anyone rebuilds anything.</p>
+        <ul><li>ShopifyQL</li><li>Meta Ads</li><li>Pixels + CAPI</li><li>Audits</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LEDGER ============================ -->
+  <section id="work">
+    <div class="sechead rv">
+      <div class="sechead__meta">
+        <span class="label">The workshop</span>
+        <span class="label label--muted">Six · all live demos</span>
+      </div>
+      <div>
+        <h2>What I build when nobody's paying me.</h2>
+        <p class="prose">Client work shows what I'll do to a brief. These show what I do without one — and they're where the ideas that end up in the paid work get tried first. <strong>Each tile below is a working piece of the real thing, not a screenshot.</strong> Open any one for the full story.</p>
+      </div>
+    </div>
+
+    <div class="showcase" id="showcase">
+
+      <!-- leaner -->
+      <article class="show rv" data-project="leaner">
+        <div class="show__stage">
+          <div class="term">
+            <div class="term__bar"><i></i><i></i><i></i><span>leaner</span></div>
+            <div class="term__body">
+              <p class="term__cmd">$ leaner . <b>--explain</b><span class="caret"></span></p>
+              <div class="term__line"><i style="background:#F0656B"></i><span><em>hardcoded secret</em> — api key in plain text</span></div>
+              <div class="term__line"><i style="background:#F0B93A"></i><span><em>no rate limit</em> — login can be guessed</span></div>
+              <div class="term__line"><i style="background:#64C6D6"></i><span><em>missing index</em> — every login scans the table</span></div>
+              <div class="term__line"><i style="background:#5EC176"></i><span><em>3 fixed</em> — backups written</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="show__meta">
+          <div class="show__top"><h3>leaner</h3><span class="show__kind">Developer tool</span></div>
+          <p>A security and code-health scanner in one Python file with zero dependencies. It explains findings in plain English instead of rule codes, and it blocks a commit that carries a hardcoded secret.</p>
+          <button class="show__more">It reviewed this website</button>
+        </div>
+      </article>
+
+      <!-- Sober Review -->
+      <article class="show rv" data-project="sober">
+        <div class="show__stage">
+          <div class="sun">
+            <div class="sun__night"></div>
+            <div class="sun__day"></div>
+            <span class="sun__star" style="left:14%;top:22%"></span>
+            <span class="sun__star" style="left:31%;top:12%"></span>
+            <span class="sun__star" style="left:58%;top:26%"></span>
+            <span class="sun__star" style="left:76%;top:15%"></span>
+            <span class="sun__star" style="left:88%;top:33%"></span>
+            <span class="sun__star" style="left:44%;top:38%"></span>
+            <div class="sun__disc"></div>
+            <div class="sun__idea">“An app that charges people to be told their ideas are bad. Genius. Do it tonight.”</div>
+            <span class="sun__label">02:14 · sealed</span>
+            <span class="sun__verdict">Hall of shame</span>
+          </div>
+        </div>
+        <div class="show__meta">
+          <div class="show__top"><h3>Sober Review</h3><span class="show__kind">Mobile app</span></div>
+          <p>Record ideas at night when they feel like genius. The app seals them in a vault and refuses to open it until morning, then makes you judge them in harsh daylight. Keep it — or send it to the Hall of Shame.</p>
+          <button class="show__more">That sunrise is the product</button>
+        </div>
+      </article>
+
+      <!-- Gum-Gum -->
+      <article class="show rv" data-project="gumgum">
+        <div class="show__stage">
+          <div class="gum"><canvas id="gumCanvas" aria-hidden="true"></canvas><span class="gum__hint">Move your cursor across it</span></div>
+        </div>
+        <div class="show__meta">
+          <div class="show__top"><h3>Gum-Gum</h3><span class="show__kind">Computer vision</span></div>
+          <p>Pinch your thumb and a fingertip together on camera, drag your hand away, and a rubbery limb stretches from a frozen anchor to your live pinch point — then snaps back with elastic overshoot.</p>
+          <button class="show__more">The snap-back is the whole trick</button>
+        </div>
+      </article>
+
+      <!-- yapgap -->
+      <article class="show rv" data-project="yapgap">
+        <div class="show__stage">
+          <div class="dial">
+            <div>
+              <span class="dial__lvl" id="dialLvl">Firm</span>
+              <p class="dial__msg" id="dialMsg">You said this mattered to you. It's still on the list. Do one rep of it today.</p>
+            </div>
+            <div class="dial__row" role="group" aria-label="Intensity">
+              <button class="dial__b" data-lvl="Gentle" aria-pressed="false">Gentle</button>
+              <button class="dial__b" data-lvl="Firm" aria-pressed="true">Firm</button>
+              <button class="dial__b" data-lvl="Brutal" aria-pressed="false">Brutal</button>
+            </div>
+          </div>
+        </div>
+        <div class="show__meta">
+          <div class="show__top"><h3>yapgap</h3><span class="show__kind">Installable web app</span></div>
+          <p>Four pillars and daily accountability, running on Node's own HTTP server and own SQLite — no packages at all. Installs to a home screen or ships as an Android app from the same code.</p>
+          <button class="show__more">Try the intensity dial</button>
+        </div>
+      </article>
+
+      <!-- Veloura -->
+      <article class="show rv" data-project="veloura">
+        <div class="show__stage">
+          <div class="wash">
+            <div class="wash__s" style="background:linear-gradient(160deg,#8FA9C6,#5B7BA0)"><span>Acid wash</span></div>
+            <div class="wash__s" style="background:linear-gradient(160deg,#6E8EB4,#41628B)"><span>Light wash</span></div>
+            <div class="wash__s" style="background:linear-gradient(160deg,#33507A,#1B2A4E)"><span>Raw</span></div>
+            <div class="wash__s" style="background:linear-gradient(160deg,#3A3A40,#2A2A2E)"><span>Distressed</span></div>
+            <div class="wash__seal">V</div>
+          </div>
+        </div>
+        <div class="show__meta">
+          <div class="show__top"><h3>Veloura</h3><span class="show__kind">Brand + mobile app</span></div>
+          <p>A shopping app for a distressed-denim label, filtered the way denim is actually bought — by wash, not by category. The whole identity lives in one theme file, so the brand restyles from a single place.</p>
+          <button class="show__more">Hover a wash</button>
+        </div>
+      </article>
+
+      <!-- Shift Close -->
+      <article class="show rv" data-project="shiftclose">
+        <div class="show__stage">
+          <div class="till">
+            <div class="till__r"><span>Rs 5,000</span><span>× 14</span><b>70,000</b></div>
+            <div class="till__r"><span>Rs 1,000</span><span>× 23</span><b>23,000</b></div>
+            <div class="till__r"><span>Rs 500</span><span>× 31</span><b>15,500</b></div>
+            <div class="till__r"><span>Rs 100</span><span>× 46</span><b>4,600</b></div>
+            <div class="till__sum">
+              <span class="till__l">Counted <b>Rs 113,100</b></span>
+              <span class="till__l">Expected <b>Rs 113,550</b></span>
+              <span class="till__var">Short <b>Rs 450</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="show__meta">
+          <div class="show__top"><h3>Shift Close</h3><span class="show__kind">Single-file utility</span></div>
+          <p>Count the drawer at close, compare it against what the system expected, and find the gap before everyone goes home. One HTML file — email it, open it on the till, done. Nothing to deploy, nothing to be down.</p>
+          <button class="show__more">Built for the person holding the cash</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<!-- ============================ END ============================ -->
+<footer class="end" id="end">
+  <h2 class="rv">Tell me what's <em>not adding up</em>.</h2>
+  <p class="end__lede rv">If sales dropped and nobody can explain it, if your admin panel goes unused, or if you want off a platform that charges you to own your own customers — that's the conversation I'm good at. First one costs nothing: send me what you're seeing and I'll tell you where I'd look.</p>
+  <div class="end__row rv">
+    <div class="end__links">
+      <a href="mailto:alihaiderazamsajid@gmail.com">alihaiderazamsajid@gmail.com</a>
+      <a href="https://ahknives.com" target="_blank" rel="noopener">ahknives.com — live, taking card payments</a>
+      <a href="https://pakizaduakhana.com" target="_blank" rel="noopener">pakizaduakhana.com — live storefront</a>
+    </div>
+    <a class="btn btn--solid" href="mailto:alihaiderazamsajid@gmail.com?subject=Project%20enquiry">Start the conversation</a>
+  </div>
+  <div class="colophon">
+    <span>Built in Gujranwala, Pakistan</span>
+    <span>Every figure on this page came from a live system</span>
+    <span id="skinName">Midnight</span>
+  </div>
+</footer>
+
+<div class="skins" role="group" aria-label="Theme">
+  <span class="skins__l">Theme</span>
+  <button class="skin" data-skin="midnight" style="background:#0A0C11" aria-label="Midnight" aria-pressed="true"></button>
+  <button class="skin" data-skin="emerald"  style="background:#04120C" aria-label="Emerald"  aria-pressed="false"></button>
+  <button class="skin" data-skin="royal"    style="background:#0C0718" aria-label="Royal"    aria-pressed="false"></button>
+  <button class="skin" data-skin="ocean"    style="background:#03131B" aria-label="Ocean"    aria-pressed="false"></button>
+  <button class="skin" data-skin="sunset"   style="background:#140806" aria-label="Sunset"   aria-pressed="false"></button>
+  <button class="skin" data-skin="daylight" style="background:#F4F5F8" aria-label="Daylight" aria-pressed="false"></button>
+  <button class="skin" data-skin="paper"    style="background:#EFE9DC" aria-label="Paper"    aria-pressed="false"></button>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet__panel">
+    <div class="sheet__top">
+      <div><div class="label" id="sheetKind">Project</div><h3 id="sheetTitle">—</h3></div>
+      <button class="sheet__close" id="sheetClose">Close · Esc</button>
+    </div>
+    <p class="sheet__lede" id="sheetLede"></p>
+    <dl class="sheet__facts" id="sheetFacts"></dl>
+    <div class="sheet__sub">Built with</div>
+    <ul class="chips" id="sheetStack"></ul>
+    <div class="sheet__sub">What's in it</div>
+    <ul class="notes" id="sheetNotes"></ul>
+  </div>
+</div>
+
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmdk__box">
+    <input class="cmdk__in" id="cmdkIn" placeholder="Jump to a section, a project, or a theme…" autocomplete="off" spellcheck="false" />
+    <div class="cmdk__list" id="cmdkList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fmt = n => n.toLocaleString("en-US");
+
+/* ============================================================
+   REAL DATA — pulled from the live store's analytics
+   ============================================================ */
+const REVENUE = [
+  { m:"Mar", sales:4703300,  orders:531  },
+  { m:"Apr", sales:23477533, orders:2810 },
+  { m:"May", sales:13695997, orders:2163 },
+  { m:"Jun", sales:11939996, orders:1542 },
+  { m:"Jul", sales:8851033,  orders:1200 }
+];
+
+const WORK = [
+  { id:"leaner", name:"leaner", what:"A code-health and security scanner I wrote because I got tired of finding the same mistakes by hand.", type:"Developer tool", status:"shipped",
+    lede:"One Python file, no dependencies. It explains problems in plain English, fixes the safe ones with backups, and refuses to let a hardcoded secret reach a commit.",
+    facts:[["Dependencies","0"],["Files","1"],["Entry points","5"],["Language","Python 3"]],
+    stack:["Python 3","Git hooks","GitHub Actions","VS Code tasks"],
+    notes:[
+      "<strong>Five ways in, one engine.</strong> A global command, editor tasks, a pre-commit hook that blocks secrets, a watcher that scans every file the moment it lands in the project, and an action that comments on pull requests.",
+      "<strong>It explains, it doesn't scold.</strong> Findings are written in plain words rather than rule codes, so someone who didn't write the linter can act on them.",
+      "<strong>It reviewed this website.</strong> While I was building this page it flagged a genuine issue in my own code — text typed into the search box was being inserted as markup. Fixed before it shipped."
+    ] },
+  { id:"sober", name:"Sober Review", what:"Record ideas at night when they feel like genius. Judge them in harsh morning light.", type:"Mobile app", status:"shipped",
+    lede:"The app seals your 2am ideas in a vault and refuses to show them until morning. Then you keep them — or send them to the Hall of Shame.",
+    facts:[["Platform","Flutter"],["Backend","None"],["Accounts","None"],["Signature","1.6s sunrise"]],
+    stack:["Flutter","Dart","sqflite","record","just_audio"],
+    notes:[
+      "<strong>The interface argues with you.</strong> Recording happens in a deep glowing night world; reviewing happens in bright clinical morning light. Night brain and morning brain get physically different rooms.",
+      "<strong>The 1.6-second sunrise between them is the product.</strong> Everything else is storage.",
+      "<strong>Entirely offline.</strong> Real voice notes on disk, no backend, no account — nothing to sign up for at 2am."
+    ] },
+  { id:"gumgum", name:"Gum-Gum", what:"Realtime webcam effect — pinch, drag, and your arm stretches like rubber.", type:"Computer vision", status:"shipped",
+    lede:"Pinch your thumb and a fingertip together, drag your hand away, and a rubbery limb stretches from a frozen anchor to your live pinch point — then snaps back with elastic overshoot.",
+    facts:[["Latency","Realtime"],["Models","Hand + face"],["Stack","OpenCV"],["API","MediaPipe Tasks"]],
+    stack:["Python","OpenCV","MediaPipe","NumPy"],
+    notes:[
+      "<strong>The snap-back is the whole trick.</strong> Without the overshoot on release it reads as a stretched image rather than as rubber.",
+      "<strong>Built on the current MediaPipe API</strong>, not the deprecated module most tutorials still use."
+    ] },
+  { id:"yapgap", name:"yapgap", what:"Self-accountability app built on Node's built-ins and nothing else.", type:"Web app", status:"shipped",
+    lede:"Four pillars and daily accountability, installable to a home screen, running on Node's own HTTP server and own SQLite. No install step, no packages.",
+    facts:[["Dependencies","0"],["Install","PWA + APK"],["Offline","Yes"],["Database","Built-in"]],
+    stack:["Node built-ins","PWA","Capacitor","Android"],
+    notes:[
+      "<strong>Genuinely zero dependencies.</strong> The database file creates itself next to the server on first run.",
+      "<strong>Motivation has an intensity dial</strong> — Gentle, Firm, or Brutal — because the tone that works on a good day is useless on a bad one."
+    ] },
+  { id:"veloura", name:"Veloura", what:"Shopping app for a distressed-denim label.", type:"Mobile app", status:"shipped",
+    lede:"An Expo app for an acid-wash and distressed denim brand, with a design system built around a wax-seal identity.",
+    facts:[["Framework","Expo"],["Screens","4"],["Theme","Tokenised"],["Platform","iOS + Android"]],
+    stack:["React Native","Expo","JavaScript"],
+    notes:[
+      "<strong>The brand lives in one file</strong>, so the whole app restyles from a single place.",
+      "<strong>Filtered the way denim is actually sold</strong> — by wash, not by category."
+    ] },
+  { id:"shiftclose", name:"Shift Close", what:"End-of-shift cash reconciliation in a single file.", type:"Utility", status:"shipped",
+    lede:"Count the drawer, compare it against what the system expected, find the gap. One file — no install, no server, no account.",
+    facts:[["Files","1"],["Server","None"],["Setup","Open it"],["Runs on","Anything"]],
+    stack:["HTML","CSS","JavaScript"],
+    notes:[
+      "<strong>One file is the feature.</strong> Email it, put it on a USB stick, open it on the till's browser. Nothing to deploy and nothing that can be down at closing time.",
+      "<strong>Built for the person holding the cash</strong> — counts in, expected total against them, variance stated plainly."
+    ] }
+];
+
+/* ============================================================
+   LEDGER
+   ============================================================ */
+/* each showcase tile opens its own spec sheet */
+document.querySelectorAll(".show").forEach(card => {
+  const id = card.dataset.project;
+  const btn = card.querySelector(".show__more");
+  if(btn && id) btn.addEventListener("click", () => openSheet(id));
+});
+
+/* tiles animate their demo once, when they scroll into view */
+const showIo = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in");
+  showIo.unobserve(e.target);
+}), { threshold: 0.35 });
+document.querySelectorAll(".show").forEach(el => showIo.observe(el));
+
+/* yapgap — the intensity dial actually changes its tone */
+const DIAL = {
+  Gentle: "No pressure today. One small thing, whichever one feels easiest, and that counts as a win.",
+  Firm:   "You said this mattered to you. It's still on the list. Do one rep of it today.",
+  Brutal: "Three days. No excuse survives that long. Open it now or stop pretending you want it."
+};
+const dialMsg = document.getElementById("dialMsg"), dialLvl = document.getElementById("dialLvl");
+document.querySelectorAll(".dial__b").forEach(b => {
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    const lvl = b.dataset.lvl;
+    document.querySelectorAll(".dial__b").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    dialLvl.textContent = lvl;
+    dialMsg.style.opacity = 0;
+    setTimeout(() => { dialMsg.textContent = DIAL[lvl]; dialMsg.style.opacity = 1; }, reduced ? 0 : 170);
+  });
+});
+if(dialMsg) dialMsg.style.transition = "opacity .17s";
+
+/* ============================================================
+   SPEC SHEET
+   ============================================================ */
+const sheet = document.getElementById("sheet");
+let lastFocus = null;
+function openSheet(id){
+  const p = WORK.find(x => x.id === id);
+  if(!p) return;
+  lastFocus = document.activeElement;
+  document.getElementById("sheetKind").textContent = p.type;
+  document.getElementById("sheetTitle").textContent = p.name;
+  document.getElementById("sheetLede").textContent = p.lede;
+  document.getElementById("sheetFacts").innerHTML = p.facts.map(f => '<div class="fact"><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join("");
+  document.getElementById("sheetStack").innerHTML = p.stack.map(s => "<li>"+s+"</li>").join("");
+  document.getElementById("sheetNotes").innerHTML = p.notes.map(n => "<li><span>"+n+"</span></li>").join("");
+  sheet.dataset.open = "true"; sheet.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  document.getElementById("sheetClose").focus();
+}
+function closeSheet(){
+  sheet.dataset.open = "false";
+  document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+sheet.addEventListener("click", e => { if(e.target === sheet) closeSheet(); });
+
+/* ============================================================
+   COMMAND PALETTE
+   ============================================================ */
+const cmdk = document.getElementById("cmdk"), cmdkIn = document.getElementById("cmdkIn"), cmdkList = document.getElementById("cmdkList");
+let cmdIdx = 0, cmdItems = [];
+const SECTIONS = [["Top","top"],["The problems","problem"],["The teardown","teardown"],["The dashboards","dashboards"],["The infrastructure","infra"],["The audits","audit"],["Accountability — how I deploy","ritual"],["How a project runs","process"],["What I build","build"],["Everything else","work"],["Contact","end"]];
+const SKINS = ["midnight","emerald","royal","ocean","sunset","daylight","paper"];
+const COMMANDS = [
+  ...SECTIONS.map(s => ({ label:s[0], hint:"Section", run:() => { closeCmd(); goto(s[1]); } })),
+  ...WORK.map(p => ({ label:p.name, hint:p.type, run:() => { closeCmd(); openSheet(p.id); } })),
+  ...SKINS.map(s => ({ label:s[0].toUpperCase()+s.slice(1), hint:"Theme", run:() => { setSkin(s); closeCmd(); } })),
+  { label:"Email Haider", hint:"alihaiderazamsajid@gmail.com", run:() => { location.href = "mailto:alihaiderazamsajid@gmail.com"; } }
+];
+function renderCmd(q){
+  const term = q.trim().toLowerCase();
+  cmdItems = term ? COMMANDS.filter(c => (c.label+" "+c.hint).toLowerCase().includes(term)) : COMMANDS;
+  cmdIdx = 0;
+  if(!cmdItems.length){
+    cmdkList.innerHTML = "";
+    const empty = document.createElement("div");
+    empty.className = "cmdk__empty";
+    empty.textContent = "Nothing matches “" + q + "”.";   // textContent — never parse what was typed
+    cmdkList.appendChild(empty);
+    return;
+  }
+  cmdkList.innerHTML = cmdItems.map((c,i) =>
+    '<button class="cmdk__item" data-i="'+i+'" data-active="'+(i===0)+'"><span>'+c.label+"</span><span class='cmdk__k'>"+c.hint+"</span></button>").join("");
+  [...cmdkList.children].forEach(el => {
+    if(el.dataset.i === undefined) return;
+    el.addEventListener("click", () => cmdItems[+el.dataset.i].run());
+    el.addEventListener("mousemove", () => { cmdIdx = +el.dataset.i; paintCmd(); });
+  });
+}
+function paintCmd(){
+  [...cmdkList.children].forEach(el => { if(el.dataset.i !== undefined) el.dataset.active = (+el.dataset.i === cmdIdx); });
+  const a = cmdkList.querySelector('[data-active="true"]'); if(a) a.scrollIntoView({ block:"nearest" });
+}
+function openCmd(){ cmdk.dataset.open="true"; cmdkIn.value=""; renderCmd(""); document.body.style.overflow="hidden"; cmdkIn.focus(); }
+function closeCmd(){ cmdk.dataset.open="false"; if(sheet.dataset.open!=="true") document.body.style.overflow=""; }
+cmdkIn.addEventListener("input", e => renderCmd(e.target.value));
+cmdk.addEventListener("click", e => { if(e.target===cmdk) closeCmd(); });
+document.getElementById("openCmd").addEventListener("click", openCmd);
+document.addEventListener("keydown", e => {
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); cmdk.dataset.open==="true"?closeCmd():openCmd(); return; }
+  if(e.key==="Escape"){ if(cmdk.dataset.open==="true") return closeCmd(); if(sheet.dataset.open==="true") return closeSheet(); }
+  if(cmdk.dataset.open!=="true" || !cmdItems.length) return;
+  if(e.key==="ArrowDown"){ e.preventDefault(); cmdIdx=(cmdIdx+1)%cmdItems.length; paintCmd(); }
+  if(e.key==="ArrowUp"){ e.preventDefault(); cmdIdx=(cmdIdx-1+cmdItems.length)%cmdItems.length; paintCmd(); }
+  if(e.key==="Enter"){ e.preventDefault(); cmdItems[cmdIdx] && cmdItems[cmdIdx].run(); }
+});
+
+/* ============================================================
+   THEME
+   ============================================================ */
+let skinLocked = false;
+const skinBtns = [...document.querySelectorAll(".skin")], skinName = document.getElementById("skinName");
+function setSkin(name, fromUser = true){
+  document.documentElement.setAttribute("data-skin", name);
+  skinBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.skin === name)));
+  skinName.textContent = name[0].toUpperCase()+name.slice(1);
+  if(fromUser) skinLocked = true;
+  drawRev();
+}
+skinBtns.forEach(b => b.addEventListener("click", () => setSkin(b.dataset.skin)));
+function syncToTheme(){
+  if(skinLocked) return;
+  const attr = document.documentElement.getAttribute("data-theme");
+  const light = attr ? attr === "light" : matchMedia("(prefers-color-scheme: light)").matches;
+  setSkin(light ? "daylight" : "midnight", false);
+}
+new MutationObserver(syncToTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", syncToTheme);
+
+/* ============================================================
+   NAV + SCROLL
+   ============================================================ */
+function goto(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}); }
+document.querySelectorAll("[data-goto]").forEach(el => el.addEventListener("click", () => goto(el.dataset.goto)));
+const prog=document.getElementById("prog"), railMeter=document.getElementById("railMeter"), dots=[...document.querySelectorAll(".rail__dot")];
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  const pct=h>0?Math.min(1,scrollY/h):0;
+  prog.style.height=(pct*100)+"%";
+  railMeter.textContent=String(Math.round(pct*100)).padStart(2,"0");
+  let cur=null;
+  dots.forEach(d=>{ const s=document.getElementById(d.dataset.goto); if(s && s.getBoundingClientRect().top<=innerHeight*0.4) cur=d; });
+  dots.forEach(d=>d.setAttribute("aria-current",String(d===cur)));
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",onScroll);
+
+/* ============================================================
+   REVEALS · COUNTERS · FUNNEL
+   ============================================================ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }}),{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+function countUp(el){
+  const target=+el.dataset.count, prefix=el.dataset.prefix||"";
+  if(reduced) return;
+  const dur=1700,t0=performance.now();
+  const tick=now=>{
+    const t=Math.min(1,(now-t0)/dur), eased=1-Math.pow(1-t,4);
+    el.textContent=prefix+fmt(Math.round(target*eased));
+    if(t<1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const stripIo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll("[data-count]").forEach(countUp); stripIo.unobserve(e.target);} }),{threshold:.25});
+stripIo.observe(document.getElementById("strip"));
+
+const funIo=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.querySelectorAll(".fstep__fill").forEach((f,i)=>setTimeout(()=>{ f.style.width=f.dataset.w+"%"; }, reduced?0:i*150));
+  funIo.unobserve(e.target);
+}),{threshold:.2});
+funIo.observe(document.getElementById("funnelPanel"));
+
+/* device split bar — segments grow to their real share */
+const splitIo=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.querySelectorAll(".split__seg").forEach((s,i)=>setTimeout(()=>{ s.style.width=s.dataset.w+"%"; }, reduced?0:i*120));
+  splitIo.unobserve(e.target);
+}),{threshold:.35});
+const splitBlock=document.getElementById("splitBlock");
+if(splitBlock) splitIo.observe(splitBlock);
+
+/* deploy ritual — the brass rule draws across each step in sequence */
+const ritIo=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in");
+  ritIo.unobserve(e.target);
+}),{threshold:.25});
+const ritual=document.getElementById("ritualSteps");
+if(ritual) ritIo.observe(ritual);
+
+/* ============================================================
+   REVENUE CHART — single series, hover crosshair + tooltip
+   ============================================================ */
+const svg=document.getElementById("revChart"), tip=document.getElementById("revTip");
+const NS="http://www.w3.org/2000/svg";
+let revGeom=null;
+
+function drawRev(){
+  if(!svg) return;
+  const box=svg.getBoundingClientRect();
+  const W=Math.max(420,box.width||760), H=270;
+  const m={t:22,r:26,b:34,l:64};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const max=Math.max(...REVENUE.map(d=>d.sales))*1.12;
+  const x=i=>m.l+(iw*i)/(REVENUE.length-1);
+  const y=v=>m.t+ih-(v/max)*ih;
+
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const add=(t,a)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); svg.appendChild(e); return e; };
+
+  // recessive gridlines + value axis
+  for(let g=0; g<=3; g++){
+    const v=(max/3)*g, yy=y(v);
+    add("line",{class:"grid",x1:m.l,x2:W-m.r,y1:yy,y2:yy});
+    const t=add("text",{class:"axis",x:m.l-10,y:yy+3,"text-anchor":"end"});
+    t.textContent = v>=1e6 ? (v/1e6).toFixed(0)+"M" : Math.round(v/1e3)+"k";
+  }
+  // month axis
+  REVENUE.forEach((d,i)=>{ const t=add("text",{class:"axis",x:x(i),y:H-12,"text-anchor":"middle"}); t.textContent=d.m; });
+
+  // area fill under the line, then the line itself
+  const grad=document.createElementNS(NS,"linearGradient");
+  grad.setAttribute("id","revFill"); grad.setAttribute("x1","0");grad.setAttribute("y1","0");grad.setAttribute("x2","0");grad.setAttribute("y2","1");
+  const cs=getComputedStyle(document.documentElement).getPropertyValue("--brass").trim()||"#C9973F";
+  // build stops with createElementNS — innerHTML on SVG elements is not reliable everywhere
+  [["0%",".28"],["100%","0"]].forEach(([off,op])=>{
+    const st=document.createElementNS(NS,"stop");
+    st.setAttribute("offset",off); st.setAttribute("stop-color",cs); st.setAttribute("stop-opacity",op);
+    grad.appendChild(st);
+  });
+  svg.appendChild(grad);
+
+  const pts=REVENUE.map((d,i)=>[x(i),y(d.sales)]);
+  add("path",{d:"M"+pts.map(p=>p[0]+","+p[1]).join("L")+"L"+pts[pts.length-1][0]+","+(m.t+ih)+"L"+pts[0][0]+","+(m.t+ih)+"Z",fill:"url(#revFill)"});
+  add("path",{class:"lineMark",d:"M"+pts.map(p=>p[0]+","+p[1]).join("L")});
+
+  // emphasise the endpoint — the current month
+  add("circle",{class:"endDot",cx:pts[pts.length-1][0],cy:pts[pts.length-1][1],r:4.5});
+  const cross=add("line",{class:"cross",x1:0,x2:0,y1:m.t,y2:m.t+ih,opacity:0});
+  const hd=add("circle",{class:"hoverDot",cx:0,cy:0,r:5,opacity:0});
+
+  revGeom={W,H,m,iw,ih,x,y,pts,cross,hd,box};
+}
+
+function revHover(ev){
+  if(!revGeom || !svg) return;
+  const r=svg.getBoundingClientRect();
+  const sx=(ev.clientX-r.left)*(revGeom.W/r.width);
+  let best=0,bd=1e9;
+  revGeom.pts.forEach((p,i)=>{ const d=Math.abs(p[0]-sx); if(d<bd){bd=d;best=i;} });
+  const p=revGeom.pts[best], d=REVENUE[best];
+  revGeom.cross.setAttribute("x1",p[0]); revGeom.cross.setAttribute("x2",p[0]); revGeom.cross.setAttribute("opacity",1);
+  revGeom.hd.setAttribute("cx",p[0]); revGeom.hd.setAttribute("cy",p[1]); revGeom.hd.setAttribute("opacity",1);
+  tip.innerHTML="<span>"+d.m+" 2026</span><b>Rs "+fmt(d.sales)+"</b> · "+fmt(d.orders)+" orders";
+  tip.style.left=(p[0]*(r.width/revGeom.W))+"px";
+  tip.style.top=(p[1]*(r.height/revGeom.H))+"px";
+  tip.style.opacity=1;
+}
+function revLeave(){
+  if(!revGeom) return;
+  revGeom.cross.setAttribute("opacity",0); revGeom.hd.setAttribute("opacity",0); tip.style.opacity=0;
+}
+if(svg){
+  svg.addEventListener("pointermove",revHover);
+  svg.addEventListener("pointerleave",revLeave);
+}
+
+/* ============================================================
+   THE LEAK — the hero. Traffic falls; almost none of it survives.
+   Gate survival rates are the store's real funnel rates.
+   ============================================================ */
+const cv=document.getElementById("leak"), ctx=cv?cv.getContext("2d"):null;
+let LW=0,LH=0,parts=[],spawnAcc=0;
+// gate survival rates are the store's real funnel: 7.7% reach cart, 87.6% of those
+// reach checkout, 30.5% of those complete. Almost nothing makes it to the bottom.
+const GATES=[{at:.30,keep:.077},{at:.55,keep:.876},{at:.74,keep:.305}];
+
+function lresize(){
+  if(!cv) return;
+  const dpr=Math.min(2,devicePixelRatio||1), r=cv.getBoundingClientRect();
+  LW=r.width; LH=r.height;
+  cv.width=Math.round(LW*dpr); cv.height=Math.round(LH*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function spawn(){
+  parts.push({ x:Math.random()*LW, y:-8, v:1.0+Math.random()*1.2, drift:(Math.random()-.5)*.22, g:0, alive:true, fade:1 });
+}
+function lstep(){
+  if(!ctx){ return; }
+  spawnAcc+=1;
+  const budget = LW<700 ? 2 : 3;
+  for(let i=0;i<budget;i++) spawn();
+
+  ctx.clearRect(0,0,LW,LH);
+  const cs=getComputedStyle(document.documentElement);
+  const brass=cs.getPropertyValue("--brass").trim()||"#C9973F";
+  const faint=cs.getPropertyValue("--faint").trim()||"#5C6577";
+
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];
+    if(p.alive){
+      p.y+=p.v; p.x+=p.drift;
+      // gates: most of the traffic never makes it through
+      while(p.g<GATES.length && p.y>=GATES[p.g].at*LH){
+        if(Math.random()>GATES[p.g].keep){
+          // lost: veer outward and sink, so the leak is something you watch happen
+          p.alive=false;
+          p.drift = (p.x<LW/2 ? -1 : 1) * .45 * (.5+Math.random());
+          p.v*=.9;
+        }
+        p.g++;
+      }
+      if(p.y>LH+10){ parts.splice(i,1); continue; }
+    } else {
+      p.y+=p.v; p.x+=p.drift; p.fade-=.002;
+      if(p.fade<=0){ parts.splice(i,1); continue; }
+    }
+    const survived=p.g>=GATES.length && p.alive;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,survived?2.6:1.5,0,Math.PI*2);
+    ctx.fillStyle=survived?brass:faint;
+    ctx.globalAlpha=(survived?.85:.34)*p.fade;
+    ctx.fill();
+    if(survived){
+      ctx.globalAlpha=.14*p.fade;
+      ctx.beginPath(); ctx.arc(p.x,p.y,7,0,Math.PI*2); ctx.fillStyle=brass; ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+  // hard ceiling: drop the faintest dying particles, never the ones that got furthest
+  if(parts.length>3000){
+    parts.sort((a,b)=>(a.alive===b.alive) ? a.fade-b.fade : (a.alive?1:-1));
+    parts.splice(0,parts.length-3000);
+  }
+  requestAnimationFrame(lstep);
+}
+
+/* ============================================================
+   GUM-GUM TILE — the real project's physics, in its own box.
+   A verlet chain: pinned at one end, springing toward the pointer,
+   with constraint passes that make it read as rubber and not as a line.
+   ============================================================ */
+(() => {
+  const gc = document.getElementById("gumCanvas");
+  if(!gc || reduced) return;
+  const g = gc.getContext("2d");
+  const N = 22;
+  let w = 0, h = 0, pts = [], prev = [], anchor = {x:0,y:0}, aim = {x:0,y:0}, live = false, running = false;
+
+  function size(){
+    const dpr = Math.min(2, devicePixelRatio || 1), r = gc.getBoundingClientRect();
+    if(!r.width) return;
+    w = r.width; h = r.height;
+    gc.width = Math.round(w*dpr); gc.height = Math.round(h*dpr);
+    g.setTransform(dpr,0,0,dpr,0,0);
+    anchor = { x: w*0.18, y: h*0.74 };
+    if(!pts.length){
+      for(let i=0;i<N;i++){
+        const t=i/(N-1), p={ x:anchor.x+(w*0.6-anchor.x)*t, y:anchor.y+(h*0.3-anchor.y)*t };
+        pts.push(p); prev.push({x:p.x,y:p.y});
+      }
+    }
+  }
+  gc.parentElement.addEventListener("pointermove", e => {
+    const r = gc.getBoundingClientRect();
+    aim.x = e.clientX-r.left; aim.y = e.clientY-r.top; live = true;
+  }, {passive:true});
+  gc.parentElement.addEventListener("pointerleave", () => { live = false; });
+
+  function frame(t){
+    if(!w){ size(); if(!w){ requestAnimationFrame(frame); return; } }
+    if(!live){ aim.x = w*(0.62+0.16*Math.sin(t/1500)); aim.y = h*(0.34+0.18*Math.cos(t/1900)); }
+    const rest = Math.hypot(aim.x-anchor.x, aim.y-anchor.y)/(N-1)*0.82;
+
+    for(let i=1;i<N;i++){
+      const p=pts[i], q=prev[i];
+      const vx=(p.x-q.x)*0.9, vy=(p.y-q.y)*0.9;
+      q.x=p.x; q.y=p.y;
+      p.x+=vx; p.y+=vy+0.3;                    // gravity gives it weight
+    }
+    pts[0].x=anchor.x; pts[0].y=anchor.y;
+    const tip=pts[N-1];
+    tip.x += (aim.x-tip.x)*0.16; tip.y += (aim.y-tip.y)*0.16;
+    for(let k=0;k<5;k++){                       // constraint passes → rubber, not string
+      for(let i=0;i<N-1;i++){
+        const a=pts[i], b=pts[i+1];
+        let dx=b.x-a.x, dy=b.y-a.y;
+        const d=Math.hypot(dx,dy)||0.0001, f=(d-rest)/d*0.5;
+        dx*=f; dy*=f;
+        if(i!==0){ a.x+=dx; a.y+=dy; }
+        if(i+1!==N-1){ b.x-=dx; b.y-=dy; }
+      }
+      pts[0].x=anchor.x; pts[0].y=anchor.y;
+    }
+
+    const cs=getComputedStyle(document.documentElement);
+    const brass=cs.getPropertyValue("--brass").trim()||"#C9973F";
+    g.clearRect(0,0,w,h);
+    for(let i=0;i<N-1;i++){
+      const t2=i/(N-2), a=pts[i], b=pts[i+1];
+      g.beginPath(); g.moveTo(a.x,a.y); g.lineTo(b.x,b.y);
+      g.lineCap="round"; g.lineWidth=13*(1-t2*0.8)+1;
+      g.strokeStyle=brass; g.globalAlpha=0.85*(1-t2*0.35); g.stroke();
+    }
+    g.globalAlpha=1;
+    g.beginPath(); g.arc(pts[N-1].x,pts[N-1].y,4.5,0,Math.PI*2); g.fillStyle=brass; g.fill();
+    g.beginPath(); g.arc(anchor.x,anchor.y,4,0,Math.PI*2); g.fill();
+    g.globalAlpha=.28;
+    g.beginPath(); g.arc(anchor.x,anchor.y,13,0,Math.PI*2); g.strokeStyle=brass; g.lineWidth=1; g.stroke();
+    g.globalAlpha=1;
+    requestAnimationFrame(frame);
+  }
+  // only start once the tile is actually on screen
+  new IntersectionObserver((es,ob) => es.forEach(e => {
+    if(e.isIntersecting && !running){ running = true; size(); requestAnimationFrame(frame); ob.disconnect(); }
+  }), {threshold:.2}).observe(gc);
+  addEventListener("resize", () => { pts=[]; prev=[]; w=0; }, {passive:true});
+})();
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function boot(){
+  syncToTheme();
+  lresize(); drawRev(); onScroll();
+  addEventListener("resize",()=>{ lresize(); drawRev(); },{passive:true});
+  if(!reduced && ctx) requestAnimationFrame(lstep);
+}
+if(document.readyState==="complete") boot();
+else addEventListener("load", boot);
+
+})();
+</script>
+</body>
+</html>
